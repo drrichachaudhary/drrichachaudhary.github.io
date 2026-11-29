@@ -120,6 +120,25 @@
   ul.clean .amt{white-space:nowrap;color:var(--copper);font-weight:600;font-size:.92rem}
   ul.clean small{color:var(--muted)}
 
+  /* media */
+  .media-feat{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .mcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .2s,transform .2s}
+  .mcard:hover{border-color:var(--copper);transform:translateY(-2px);color:inherit}
+  .mcard .src{font-size:.8rem;color:var(--muted);margin-top:8px}
+  .mcard .tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:#e8f0ef;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+  .vid{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px;text-decoration:none;color:inherit}
+  .vid:hover{border-color:var(--copper);color:inherit}
+  .vid .thumb{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000}
+  .vid .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .vid .thumb::after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .story{margin-top:34px}
+  .story h3{font-family:var(--serif);font-size:1.25rem;color:var(--teal);margin-bottom:4px}
+  .story .meta{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips a{font-size:.85rem;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;color:var(--teal-2)}
+  .chips a:hover{border-color:var(--copper);color:var(--copper)}
+  .lang{font-size:.72rem;color:var(--muted);margin-left:4px}
+  @media (max-width:860px){.media-feat{grid-template-columns:1fr}.vid{grid-template-columns:1fr}}
   .contact{background:var(--teal);color:#e7efee;border-radius:20px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
   .contact h2{color:#fff}
   .contact a{color:#e8b07a}
@@ -149,6 +168,7 @@
     <div class="links" onclick="this.classList.remove('open')">
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
+      <a href="#media">Media</a>
       <a href="#funding">Funding</a>
       <a href="#teaching">Teaching</a>
       <a href="#experience">Experience</a>
@@ -267,6 +287,93 @@
     <li><span>Induction heating-cured adhesives. T. W. J. Steele, R. V. Ramanujan, R. Chaudhary. <small>WO 2022/039676 A1; US20230348656A1 (2023)</small></span></li>
     <li><span>Improved heterogeneous base catalysed process for depolymerisation of lignin. P. L. Dhepe, R. Chaudhary. <small>Indian Patent No. 347731, granted 2020</small></span></li>
   </ul>
+</section>
+
+<section id="media">
+  <h2>Media and press</h2>
+  <p class="sub">Interviews, institutional press releases and selected news coverage of my research.</p>
+
+  <div class="media-feat">
+    <a class="mcard" href="https://www.sverigesradio.se/avsnitt/elflyg-framtidsforskning-med-rorligt-mal" target="_blank" rel="noopener">
+      <span class="tag">Radio</span>
+      <h3>Elflyg – framtidsforskning med rörligt mål</h3>
+      <p>Episode on electric aviation featuring structural carbon-fibre batteries, with Leif Asp and me at Chalmers.</p>
+      <div class="src">Sveriges Radio, Vetenskapsradion · 24 Nov 2026 · 20 min<span class="lang">(Swedish)</span></div>
+    </a>
+    <a class="mcard" href="https://www.svt.se/nyheter/lokalt/vast/ny-forskning-fran-chalmers-da-kan-din-mobil-bli-lika-tunn-som-ett-kreditkort" target="_blank" rel="noopener">
+      <span class="tag">TV</span>
+      <h3>Ny forskning från Chalmers – då kan din mobil bli lika tunn som ett kreditkort</h3>
+      <p>News report and video interview on the carbon-fibre structural battery.</p>
+      <div class="src">SVT Nyheter Väst · 19 Sep 2024<span class="lang">(Swedish)</span></div>
+    </a>
+    <a class="mcard" href="https://www.techbriefs.com/tv/strongest-battery" target="_blank" rel="noopener">
+      <span class="tag">Video</span>
+      <h3>Is this the world's strongest battery?</h3>
+      <p>Video interview on developing the structural positive electrode and what structural batteries could enable.</p>
+      <div class="src">Tech Briefs TV · 15 Nov 2024</div>
+    </a>
+    <div class="mcard">
+      <span class="tag">Newspaper</span>
+      <h3>Viktlös energilagring – Chalmersforskarens svar …</h3>
+      <p>Feature article with Leif Asp and me in the Chalmers battery lab on structural batteries for vehicles, aviation and mobile devices.</p>
+      <div class="src">Göteborgs-Posten · 8 Nov 2024 · subscriber article<span class="lang">(Swedish)</span></div>
+    </div>
+  </div>
+
+  <div class="story">
+    <h3>World's strongest structural battery (Chalmers, 2024)</h3>
+    <div class="meta">Based on: R. Chaudhary (first author), J. Xu, Z. Xia, L. E. Asp, <em>Advanced Materials</em> 36, 2409725 (2024) · <a href="https://doi.org/10.1002/adma.202409725" target="_blank" rel="noopener">doi</a></div>
+    <ul class="clean">
+      <li><span><b>Press release:</b> <a href="https://www.chalmers.se/en/current/news/ims-world-s-strongest-battery-paves-way-for-light-energy-efficient-vehicles/" target="_blank" rel="noopener">World's strongest battery paves way for light, energy-efficient vehicles</a> <small>· Chalmers, Sep 2024 · <a href="https://www.chalmers.se/aktuellt/nyheter/ims-varldens-styvaste-batteri-oppnar-for-latta-energisnala-fordon/" target="_blank" rel="noopener">Swedish version</a></small></span></li>
+      <li><span><b>Follow-up:</b> <a href="https://www.chalmers.se/en/current/news/ims-structural-batteries-from-chalmers-highlighted-by-the-world-economic-forum/" target="_blank" rel="noopener">Structural batteries from Chalmers highlighted by the World Economic Forum</a> <small>· Chalmers, Jun 2025 · structural battery composites listed among WEF Top 10 Emerging Technologies of 2025</small></span></li>
+    </ul>
+    <div class="chips">
+      <a href="https://physicsworld.com/a/structural-battery-is-worlds-strongest-say-researchers/" target="_blank" rel="noopener">Physics World</a>
+      <a href="https://www.sciencedaily.com/releases/2024/09/240910121001.htm" target="_blank" rel="noopener">ScienceDaily</a>
+      <a href="https://techxplore.com/news/2024-09-carbon-fiber-battery-paves-energy.html" target="_blank" rel="noopener">TechXplore</a>
+      <a href="https://www.eurekalert.org/news-releases/1057377" target="_blank" rel="noopener">EurekAlert!</a>
+      <a href="https://www.techradar.com/pro/a-mobile-phone-as-thin-as-a-credit-card-how-massless-batteries-similar-to-the-human-skeleton-could-give-rise-to-the-worlds-strongest-power-cell-and-change-the-future-of-our-society-forever" target="_blank" rel="noopener">TechRadar</a>
+      <a href="https://scitechdaily.com/revolutionary-massless-battery-technology-could-extend-ev-range-by-70/" target="_blank" rel="noopener">SciTechDaily</a>
+      <a href="https://www.electrive.com/2024/09/12/swedish-researchers-report-progress-with-structural-battery/" target="_blank" rel="noopener">electrive</a>
+      <a href="https://www.nanowerk.com/news2/green/newsid=65767.php" target="_blank" rel="noopener">Nanowerk</a>
+      <a href="https://www.assemblymag.com/articles/98827-structural-battery-could-pave-the-way-for-lightweight-evs" target="_blank" rel="noopener">Assembly Magazine</a>
+      <a href="https://tribune.com.pk/story/2495104/entertainment" target="_blank" rel="noopener">Express Tribune</a>
+      <a href="https://www.dagensps.se/teknik/svensk-innovation-det-basta-som-gjorts-i-varlden/" target="_blank" rel="noopener">Dagens PS<span class="lang">SV</span></a>
+      <a href="https://etn.se/index.php/nyheter/71402-ett-steg-narmare-viktlos-energilagring.html" target="_blank" rel="noopener">Elektroniktidningen<span class="lang">SV</span></a>
+      <a href="https://www.vibilagare.se/nyheter/strukturellt-elbilsbatteri-ger-betydligt-langre-rackvidd" target="_blank" rel="noopener">Vi Bilägare<span class="lang">SV</span></a>
+      <a href="https://www.electrive.net/2024/09/12/schwedische-forschende-melden-fortschritte-bei-strukturbatterie/" target="_blank" rel="noopener">electrive.net<span class="lang">DE</span></a>
+    </div>
+  </div>
+
+  <div class="story">
+    <h3>Glue activated by a magnetic field (NTU Singapore, 2020)</h3>
+    <div class="meta">Based on: R. Chaudhary (first author), V. Chaudhary, R. V. Ramanujan, T. W. J. Steele, <em>Applied Materials Today</em> 21, 100824 (2020) · <a href="https://doi.org/10.1016/j.apmt.2020.100824" target="_blank" rel="noopener">doi</a></div>
+    <ul class="clean">
+      <li><span><b>Press release:</b> <a href="https://www.ntu.edu.sg/news/detail/ntu-scientists-invent-glue-activated-by-magnetic-field" target="_blank" rel="noopener">NTU scientists invent glue activated by magnetic field</a> <small>· NTU Singapore, 22 Dec 2020</small></span></li>
+    </ul>
+    <a class="vid" href="https://www.youtube.com/watch?v=ai5ivb-obR0" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://i.ytimg.com/vi/ai5ivb-obR0/hqdefault.jpg" alt="NTU video thumbnail: magnetic-field activated glue" loading="lazy"></div>
+      <div><span class="tag" style="display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:#e8f0ef;padding:3px 9px;border-radius:999px">Video</span>
+      <h3 style="margin-top:8px">NTU Singapore scientists invent glue activated by a magnetic field</h3>
+      <div class="src" style="font-size:.85rem;color:var(--muted)">NTU Singapore on YouTube · about 1 min</div></div>
+    </a>
+    <div class="chips">
+      <a href="https://phys.org/news/2020-12-scientists-magnetic-field.html" target="_blank" rel="noopener">Phys.org</a>
+      <a href="https://www.eurekalert.org/news-releases/605976" target="_blank" rel="noopener">EurekAlert!</a>
+      <a href="https://eandt.theiet.org/content/articles/2020/12/magnetism-offers-energy-saving-alternative-to-oven-cured-glues/" target="_blank" rel="noopener">E&amp;T (IET)</a>
+      <a href="https://interestingengineering.com/new-glue-uses-magnetic-field-to-bond-in-just-five-minutes" target="_blank" rel="noopener">Interesting Engineering</a>
+      <a href="https://scitechdaily.com/scientists-invent-new-glue-thats-activated-by-magnetic-field-saves-on-energy-time-and-space/" target="_blank" rel="noopener">SciTechDaily</a>
+      <a href="https://www.specialchem.com/adhesives/news/new-way-cure-adhesives-using-magnetic-field-000223571" target="_blank" rel="noopener">SpecialChem</a>
+      <a href="https://www.nanowerk.com/nanotechnology-news2/newsid=56904.php" target="_blank" rel="noopener">Nanowerk</a>
+    </div>
+  </div>
+
+  <div class="story">
+    <h3>Chalmers–NTU collaboration on structural batteries (2023)</h3>
+    <ul class="clean">
+      <li><span><b>News:</b> <a href="https://www.chalmers.se/en/current/news/ims-collaboration-between-chalmers-and-ntu-accelerates-progress-in-batteries-for-massless-energy-storage/" target="_blank" rel="noopener">Collaboration between Chalmers and NTU accelerates progress in batteries for massless energy storage</a> <small>· Chalmers, 14 Dec 2023 · WISE-supported partnership with Prof. Madhavi Srinivasan</small></span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="funding">
