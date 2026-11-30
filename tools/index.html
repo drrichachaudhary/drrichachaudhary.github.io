@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Bench Tools | Richa Chaudhary</title>
+<meta name="description" content="Free bench calculators for battery researchers: mass loading and areal capacity, C-rate current, N/P ratio, Coulombic efficiency and retention, theoretical capacity. Li-ion, Na-ion and Zn-ion materials library. Works offline.">
+<meta name="theme-color" content="#1f4e5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1c2326;--muted:#5b6770;--line:#e3e0d8;--accent:#1f4e5f;--accent2:#c0612b;--ok:#2f7d4f;--warn:#a86a00;--bad:#b3261e;--soft:#eef3f4}
+@media (prefers-color-scheme:dark){:root{--bg:#121617;--card:#1a2022;--ink:#e8ecec;--muted:#9aa7ad;--line:#2c3437;--accent:#7fb8c9;--accent2:#e39463;--ok:#6cc391;--warn:#e0b04d;--bad:#ef7b72;--soft:#1f2a2d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header.top{padding:28px 18px 8px;max-width:980px;margin:0 auto}
+.crumb{font-size:.85rem;color:var(--muted)}
+h1{font-family:Georgia,"Lora",serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.4rem);margin:.2em 0 .15em;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:720px;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc div{max-width:980px;margin:0 auto;padding:8px 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:.88rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+nav.toc a:hover{border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:10px 14px 60px}
+section.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:18px 0;scroll-margin-top:60px}
+section.tool h2{font-family:Georgia,"Lora",serif;font-weight:600;font-size:1.35rem;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.93rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;min-height:150px}
+.unit{position:relative}.unit input{padding-right:64px}
+.unit span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.8rem;color:var(--muted);pointer-events:none}
+.out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.res{background:var(--soft);border-radius:10px;padding:10px 12px}
+.res .k{font-size:.78rem;color:var(--muted)}
+.res .v{font-size:clamp(1.02rem,3.6vw,1.25rem);overflow-wrap:anywhere;font-weight:650;font-variant-numeric:tabular-nums}
+.res.main{border-left:4px solid var(--accent2)}
+.msgs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.msg{font-size:.9rem;padding:8px 11px;border-radius:9px;border:1px solid var(--line)}
+.msg.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
+.msg.warn{border-color:color-mix(in srgb,var(--warn) 50%,transparent);color:var(--warn)}
+.msg.bad{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button{font:inherit;font-size:.9rem;padding:8px 13px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:.93rem}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);padding:8px 10px;border-radius:8px;overflow-x:auto;white-space:pre}
+.learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.88rem}
+.learn a,.learn span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
+.learn span{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--ink);padding:7px 12px}
+.seg button.on{background:var(--accent);color:#fff}
+svg.chart{width:100%;height:auto;margin-top:10px}
+footer{max-width:980px;margin:0 auto;padding:0 14px 50px;color:var(--muted);font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted)}
+@media (max-width:640px){.hide-m{display:none}.mnote{display:block!important}th,td{padding:7px 5px}table{font-size:.82rem}td:first-child{max-width:50vw}.pill{word-break:break-all}}
+.mnote{display:none;font-size:.8rem;color:var(--muted);margin-top:3px}
+.fig{margin-top:12px}.fig svg{width:100%;height:auto;display:block}.figcap{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.refs{padding-left:1.4em;font-size:.9rem}.refs li{margin:.35em 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted);margin-top:4px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.st{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;white-space:nowrap;border:1px solid}.st.ok{color:var(--ok)}.st.adj{color:var(--accent)}.st.un{color:var(--warn)}
+.bars{margin-top:12px;display:flex;flex-direction:column;gap:5px}.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.85rem}.bt{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.bt i{display:block;height:100%}.bv{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;font-size:.78rem}}
+.hide{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}input.ro{background:var(--soft);color:var(--muted)}
+.steps{margin-top:12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:8px 12px;background:var(--bg)}.steps summary{color:var(--accent)}.steps ol{margin:8px 0 2px;padding-left:1.3em;font-size:.92rem;line-height:1.6}.steps li{margin:.35em 0}.steps .why{display:block;color:var(--muted);font-size:.82rem}
+.badge{font-size:.75rem;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);border-radius:999px;padding:2px 8px;margin-left:6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="/">richachaudhary.com</a> / tools</div>
+  <h1>Battery Bench Tools</h1>
+  <p class="lead">Quick, checked calculations for the battery lab: mass loading, C-rate, N/P ratio, Coulombic efficiency and theoretical capacity. Each tool has a worked example and a link to the matching lecture. Includes a materials library for Li-ion, Na-ion and Zn-ion electrodes. Free, and works offline once you have opened it.<span class="badge" id="offline" hidden>Available offline</span></p>
+</header>
+<nav class="toc"><div>
+  <a href="#loading">Mass loading</a><a href="#crate">C-rate</a><a href="#np">N/P ratio</a><a href="#ce">CE &amp; retention</a><a href="#theo">Theoretical capacity</a><a href="#pouch">Pouch cell</a><a href="#library">Materials library</a><a href="deposition.html">Deposition calculator →</a><a href="epd-calculator/index.html">EPD calculator →</a><a href="#references">References</a><a href="#author">Author's papers</a><a href="#about">About</a>
+</div></nav>
+<main>
+
+<!-- 1 Mass loading -->
+<section class="tool" id="loading">
+  <h2>1 · Mass loading → areal capacity</h2>
+  <p class="sub">From a weighed electrode disc to active loading (mg/cm²), areal capacity (mAh/cm²) and disc capacity (mAh).</p>
+  <div class="grid">
+    <div><label>Battery type</label><select id="l_ion"></select></div>
+    <div><label>Active material</label><select id="l_mat"></select></div>
+    <div><label>Capacity to use</label><select id="l_basis"><option value="prac">Typical lab value</option><option value="theo">Theoretical</option><option value="custom">My own value</option></select></div>
+    <div><label>Specific capacity</label><div class="unit"><input id="l_cap" type="number" step="any" inputmode="decimal"><span>mAh/g</span></div></div>
+    <div class="shape "><label>Electrode size</label><select class="shk" aria-label="Electrode size: shape"><option value="coin" selected>Coin cell (diameter)</option><option value="pouch">Pouch / rectangle (W × L)</option><option value="area">Enter area directly</option></select><div class="unit s-coin" style="margin-top:6px"><input class="sd" type="number" step="any" value="12" aria-label="diameter"><span>mm Ø</span></div><div class="s-pouch two" style="margin-top:6px"><div class="unit"><input class="sw" type="number" step="any" value="60" aria-label="width"><span>mm W</span></div><div class="unit"><input class="sl" type="number" step="any" value="80" aria-label="length"><span>mm L</span></div></div><div class="unit" style="margin-top:6px"><input id="l_A" type="number" step="any" value="1.131" inputmode="decimal" aria-label="area"><span>cm²</span></div></div>
+    <div><label>Electrode mass (with foil)</label><div class="unit"><input id="l_m" type="number" step="any" value="18.5" inputmode="decimal"><span>mg</span></div></div>
+    <div><label>Bare foil mass (same size)</label><div class="unit"><input id="l_f" type="number" step="any" value="4.6" inputmode="decimal"><span>mg</span></div></div>
+    <div><label>Active material in coating</label><div class="unit"><input id="l_x" type="number" step="any" value="90" inputmode="decimal"><span>wt%</span></div></div>
+  </div>
+  <div class="out" id="l_out"></div>
+  <div class="msgs" id="l_msg"></div>
+  <div id="l_steps"></div>
+  <div class="fig" id="l_chart"></div>
+  <div class="row"><button id="l_send">Use this capacity in the C-rate tool ↓</button><button class="ghost" id="l_np">Use as cathode in N/P ↓</button></div>
+  <details><summary>Method and worked example</summary>
+    <div class="formula">area (cm²)            = π × (d/20)²  (coin, d in mm)  or  W × L / 100  (pouch, mm)
+coating mass (mg)     = disc mass − foil mass
+active mass (mg)      = coating mass × wt% / 100
+loading (mg/cm²)      = active mass / area
+areal cap. (mAh/cm²)  = loading × specific capacity / 1000
+electrode cap. (mAh)  = active mass × specific capacity / 1000</div>
+    <p><b>Example (the default values):</b> LFP disc, 12 mm, 18.5 mg with foil, bare Al foil disc 4.6 mg, 90 wt% active. Area = 1.131 cm². Coating = 13.9 mg, active = 12.51 mg, loading = 11.06 mg/cm². At 160 mAh/g: 1.77 mAh/cm², and 2.00 mAh for the disc.</p>
+    <p class="note">Weigh several bare foil discs and use the average; foil thickness varies. Report loading as <i>active</i> mg/cm², and say so. A loading of 1–2 mg/cm² makes rate and cycling look far better than in a real cell (real cells: about 3–4 mAh/cm²).</p>
+  </details>
+  <div class="learn"><span>Lecture 11 · Mass loading and areal capacity (coming soon)</span><span>Lecture 4 · Practical vs theoretical capacity (coming soon)</span></div>
+</section>
+
+<!-- 2 C-rate -->
+<section class="tool" id="crate">
+  <h2>2 · C-rate → current</h2>
+  <p class="sub">The current to program on the cycler for a given C-rate, plus mA/g and mA/cm² to report.</p>
+  <div class="grid">
+    <div><label>Cell capacity used to define 1C</label><div class="unit"><input id="c_cap" type="number" step="any" value="2.00" inputmode="decimal"><span>mAh</span></div></div>
+    <div><label>C-rate (e.g. C/10, 0.1, 2C)</label><input id="c_rate" value="C/10"></div>
+    <div><label>Active mass (optional)</label><div class="unit"><input id="c_mass" type="number" step="any" value="12.51" inputmode="decimal"><span>mg</span></div></div>
+    <div class="shape "><label>Electrode size (optional, for mA/cm²)</label><select class="shk" aria-label="Electrode size (optional, for mA/cm²): shape"><option value="coin" selected>Coin cell (diameter)</option><option value="pouch">Pouch / rectangle (W × L)</option><option value="area">Enter area directly</option></select><div class="unit s-coin" style="margin-top:6px"><input class="sd" type="number" step="any" value="12" aria-label="diameter"><span>mm Ø</span></div><div class="s-pouch two" style="margin-top:6px"><div class="unit"><input class="sw" type="number" step="any" value="60" aria-label="width"><span>mm W</span></div><div class="unit"><input class="sl" type="number" step="any" value="80" aria-label="length"><span>mm L</span></div></div><div class="unit" style="margin-top:6px"><input id="c_area" type="number" step="any" value="1.131" inputmode="decimal" aria-label="area"><span>cm²</span></div></div>
+  </div>
+  <div class="out" id="c_out"></div>
+  <div class="msgs" id="c_msg"></div>
+  <div id="c_steps"></div>
+  <details><summary>Method and worked example</summary>
+    <div class="formula">I (mA)        = capacity (mAh) × C-rate (1/h)
+time (h)      = 1 / C-rate        (nominal; real time differs)
+I / mass      = I / active mass   (mA/g)
+I / area      = I / area          (mA/cm²)</div>
+    <p><b>Example:</b> 2.00 mAh disc at C/10 → 0.200 mA (200 µA). With 12.51 mg active: 16.0 mA/g. With 1.131 cm²: 0.177 mA/cm².</p>
+    <p class="note">Always state which capacity defines 1C: theoretical, nominal or measured. "1C = 170 mA/g" for LFP and "1C = 1 h measured" are different currents. Reviewers check this.</p>
+  </details>
+  <div class="learn"><span>Lecture 10 · C-rate (coming soon)</span><span>Lecture 2 · Charge, Faraday's law and mAh (coming soon)</span></div>
+</section>
+
+<!-- 3 N/P -->
+<section class="tool" id="np">
+  <h2>3 · N/P ratio</h2>
+  <p class="sub">Balance the negative and positive electrode for a full cell. Works per cm² and for whole discs of different sizes.</p>
+  <div class="grid">
+    <div><label>Battery type</label><select id="n_ion"></select></div>
+    <div><label>Positive (cathode) material</label><select id="n_cm"></select></div>
+    <div><label>Cathode capacity</label><div class="unit"><input id="n_cc" type="number" step="any" inputmode="decimal"><span>mAh/g</span></div></div>
+    <div><label>Cathode active loading</label><div class="unit"><input id="n_cl" type="number" step="any" value="15" inputmode="decimal"><span>mg/cm²</span></div></div>
+    <div class="shape "><label>Cathode size</label><select class="shk" aria-label="Cathode size: shape"><option value="coin" selected>Coin cell (diameter)</option><option value="pouch">Pouch / rectangle (W × L)</option><option value="area">Enter area directly</option></select><div class="unit s-coin" style="margin-top:6px"><input class="sd" type="number" step="any" value="14" aria-label="diameter"><span>mm Ø</span></div><div class="s-pouch two" style="margin-top:6px"><div class="unit"><input class="sw" type="number" step="any" value="60" aria-label="width"><span>mm W</span></div><div class="unit"><input class="sl" type="number" step="any" value="80" aria-label="length"><span>mm L</span></div></div><div class="unit" style="margin-top:6px"><input id="n_cA" type="number" step="any" value="1.539" inputmode="decimal" aria-label="area"><span>cm²</span></div></div>
+    <div><label>Negative (anode) material</label><select id="n_am"></select></div>
+    <div><label>Anode capacity</label><div class="unit"><input id="n_ac" type="number" step="any" inputmode="decimal"><span>mAh/g</span></div></div>
+    <div><label>Anode active loading</label><div class="unit"><input id="n_al" type="number" step="any" value="9.5" inputmode="decimal"><span>mg/cm²</span></div></div>
+    <div class="shape "><label>Anode size</label><select class="shk" aria-label="Anode size: shape"><option value="coin" selected>Coin cell (diameter)</option><option value="pouch">Pouch / rectangle (W × L)</option><option value="area">Enter area directly</option></select><div class="unit s-coin" style="margin-top:6px"><input class="sd" type="number" step="any" value="15" aria-label="diameter"><span>mm Ø</span></div><div class="s-pouch two" style="margin-top:6px"><div class="unit"><input class="sw" type="number" step="any" value="62" aria-label="width"><span>mm W</span></div><div class="unit"><input class="sl" type="number" step="any" value="82" aria-label="length"><span>mm L</span></div></div><div class="unit" style="margin-top:6px"><input id="n_aA" type="number" step="any" value="1.767" inputmode="decimal" aria-label="area"><span>cm²</span></div></div>
+  </div>
+  <div class="out" id="n_out"></div>
+  <div class="msgs" id="n_msg"></div>
+  <div id="n_steps"></div>
+  <div class="fig" id="n_chart"></div>
+  <details><summary>Method and worked example</summary>
+    <div class="formula">areal cap. (mAh/cm²) = loading (mg/cm²) × capacity (mAh/g) / 1000
+N/P (areal)          = anode areal cap. / cathode areal cap.
+N/P (whole discs)    = anode disc cap.  / cathode disc cap.</div>
+    <p><b>Example:</b> NMC811 at 200 mAh/g × 15 mg/cm² = 3.00 mAh/cm². Graphite at 350 mAh/g × 9.5 mg/cm² = 3.33 mAh/cm². N/P = 1.11 (areal). With a 15 mm anode against a 14 mm cathode, the whole-electrode ratio is 1.27, but the areal value is the one that matters where the electrodes face each other.</p>
+    <p class="note">Use reversible capacities measured in half cells at the same voltage window you will use in the full cell. First-cycle losses shift the real balance after formation. For metal anodes (Li, Na, Zn) the tool shows how much excess metal you have instead of N/P.</p>
+  </details>
+  <div class="learn"><span>Lecture 15 · Half cells, full cells and N/P (coming soon)</span></div>
+</section>
+
+<!-- 4 CE -->
+<section class="tool" id="ce">
+  <h2>4 · Coulombic efficiency &amp; retention</h2>
+  <p class="sub">Paste capacities per cycle from your cycler export. Get initial CE, average CE, retention and a rough lifetime estimate.</p>
+  <div class="grid">
+    <div style="grid-column:1/-1"><label>One cycle per line: first step, second step (mAh, mAh/g or µAh; comma, tab or space separated)</label><textarea id="e_data" spellcheck="false"></textarea></div>
+    <div><label>First step of each cycle is</label><select id="e_first"><option value="charge">Charge (cathode half cell, full cell)</option><option value="discharge">Discharge (anode half cell: lithiation/sodiation)</option></select></div>
+    <div><label>Reference cycle for retention</label><input id="e_ref" type="number" value="3" min="1" step="1"></div>
+    <div><label>Project to cycle</label><input id="e_proj" type="number" value="1000" min="1" step="1"></div>
+  </div>
+  <div class="out" id="e_out"></div>
+  <div class="msgs" id="e_msg"></div>
+  <div id="e_steps"></div>
+  <div class="fig" id="e_chart"></div>
+  <p class="figcap">Above: your cycles. Below: what your average CE means over many cycles, compared with 99.0, 99.9 and 99.99 %.</p>
+  <div class="fig" id="e_proj_chart"></div>
+  <details><summary>Method and worked example</summary>
+    <div class="formula">CE (cycle n)     = capacity out / capacity in       (second step / first step)
+initial CE (ICE) = CE of cycle 1
+retention (n)    = discharge-type capacity at n / at reference cycle
+projection       ≈ (average CE after reference) ^ N     (rough upper bound on loss rate)</div>
+    <p><b>Example (the default data):</b> an NMC half cell, charge first. Cycle 1: 228.0 in, 200.6 out → ICE 88.0%. Retention is measured from cycle 3, after formation.</p>
+    <p class="note">The projection assumes every lost percent of CE is lost capacity. That holds roughly for full cells with limited lithium. In half cells, the metal counter electrode supplies extra ions and hides the loss, so 99.9% CE in a half cell does not mean 1000 cycles in a full cell. Report CE to two decimals and say how many cells you averaged.</p>
+  </details>
+  <div class="learn"><span>Lecture 14 · Coulombic efficiency and retention (coming soon)</span></div>
+</section>
+
+<!-- 5 Theoretical -->
+<section class="tool" id="theo">
+  <h2>5 · Theoretical specific capacity from a formula</h2>
+  <p class="sub">Faraday's law for any compound: type the formula and the electrons transferred per formula unit.</p>
+  <div class="grid">
+    <div><label>Formula (mass basis, e.g. LiFePO4, Na3V2(PO4)3, C6)</label><input id="t_f" value="LiFePO4" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+    <div><label>Electrons per formula unit (n)</label><input id="t_n" type="number" step="any" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="out" id="t_out"></div>
+  <div class="msgs" id="t_msg"></div>
+  <div id="t_steps"></div>
+  <details><summary>Method and worked example</summary>
+    <div class="formula">Q (mAh/g) = n × F / (3.6 × M)      F = 96485.33 C/mol, M in g/mol</div>
+    <p><b>Example:</b> LiFePO₄, M = 157.76 g/mol, n = 1 → 170 mAh/g. Graphite: write C6 with n = 1 → 372 mAh/g per gram of carbon. Silicon to Li₁₅Si₄: Si with n = 3.75 → 3579 mAh/g.</p>
+    <p class="note">Choose the mass basis on purpose: lithiated (LiFePO₄) or delithiated (FePO₄) mass gives different numbers. Say which one you used.</p>
+  </details>
+  <div class="learn"><span>Lecture 2 · Charge, Faraday's law and mAh (coming soon)</span><span>Lecture 3 · Theoretical specific capacity (coming soon)</span></div>
+</section>
+
+<!-- 6 Pouch -->
+<section class="tool" id="pouch">
+  <h2>6 · Pouch cell: from electrodes to Wh/kg and Wh/L</h2>
+  <p class="sub">Design a stacked pouch cell and see where the mass goes. Change loading or the number of layers and watch energy density move.</p>
+  <div class="grid">
+    <div><label>Battery type</label><select id="p_ion"></select></div>
+    <div><label>Positive material</label><select id="p_cm"></select></div>
+    <div><label>Positive capacity</label><div class="unit"><input id="p_cc" type="number" step="any"><span>mAh/g</span></div></div>
+    <div><label>Positive avg. voltage vs metal</label><div class="unit"><input id="p_cv" type="number" step="any"><span>V</span></div></div>
+    <div><label>Negative material</label><select id="p_am"></select></div>
+    <div><label>Negative capacity</label><div class="unit"><input id="p_ac" type="number" step="any"><span>mAh/g</span></div></div>
+    <div><label>Negative avg. voltage vs metal</label><div class="unit"><input id="p_av" type="number" step="any"><span>V</span></div></div>
+    <div><label>N/P ratio</label><input id="p_np" type="number" step="any" value="1.1"></div>
+  </div>
+  <details open style="border-top:0;padding-top:4px"><summary>Electrodes</summary>
+  <div class="grid" style="margin-top:8px">
+    <div><label>Positive active loading (per side)</label><div class="unit"><input id="p_cl" type="number" step="any" value="18"><span>mg/cm²</span></div></div>
+    <div><label>Positive active fraction</label><div class="unit"><input id="p_cx" type="number" step="any" value="96"><span>wt%</span></div></div>
+    <div><label>Positive coating density</label><div class="unit"><input id="p_cd" type="number" step="any" value="3.4"><span>g/cm³</span></div></div>
+    <div><label>Positive foil (Al) thickness</label><div class="unit"><input id="p_ct" type="number" step="any" value="12"><span>µm</span></div></div>
+    <div><label>Negative active fraction</label><div class="unit"><input id="p_ax" type="number" step="any" value="96"><span>wt%</span></div></div>
+    <div><label>Negative coating density</label><div class="unit"><input id="p_ad" type="number" step="any" value="1.6"><span>g/cm³</span></div></div>
+    <div><label>Negative foil thickness</label><div class="unit"><input id="p_at" type="number" step="any" value="8"><span>µm</span></div></div>
+    <div><label>Negative foil metal</label><select id="p_af"><option value="8.96">Cu (8.96 g/cm³)</option><option value="2.70">Al (2.70 g/cm³)</option><option value="7.87">Fe / steel (7.87 g/cm³)</option><option value="0">none (metal foil is the electrode)</option></select></div>
+  </div></details>
+  <details open><summary>Stack and package</summary>
+  <div class="grid" style="margin-top:8px">
+    <div><label>Positive electrode size (W × H)</label><div class="row" style="margin:0;flex-wrap:nowrap"><input id="p_w" type="number" step="any" value="60" aria-label="width mm"><input id="p_h" type="number" step="any" value="80" aria-label="height mm"></div><span class="note">mm × mm</span></div>
+    <div><label>Negative overhang per edge</label><div class="unit"><input id="p_oh" type="number" step="any" value="1"><span>mm</span></div></div>
+    <div><label>Double-sided positive layers</label><input id="p_n" type="number" step="1" min="1" value="10"></div>
+    <div><label>Separator thickness</label><div class="unit"><input id="p_st" type="number" step="any" value="12"><span>µm</span></div></div>
+    <div><label>Separator areal mass</label><div class="unit"><input id="p_sm" type="number" step="any" value="7"><span>g/m²</span></div></div>
+    <div><label>Electrolyte per Ah (E/C)</label><div class="unit"><input id="p_e" type="number" step="any" value="1.5"><span>g/Ah</span></div></div>
+    <div><label>Pouch foil areal mass</label><div class="unit"><input id="p_pm" type="number" step="any" value="200"><span>g/m²</span></div></div>
+    <div><label>Pouch foil thickness</label><div class="unit"><input id="p_pt" type="number" step="any" value="153"><span>µm</span></div></div>
+    <div><label>Seal width per edge</label><div class="unit"><input id="p_seal" type="number" step="any" value="5"><span>mm</span></div></div>
+    <div><label>Tabs (total mass)</label><div class="unit"><input id="p_tab" type="number" step="any" value="1"><span>g</span></div></div>
+  </div></details>
+  <div class="out" id="p_out"></div>
+  <div class="msgs" id="p_msg"></div>
+  <div id="pc_steps"></div>
+  <div id="p_bars" class="bars"></div>
+  <div class="row"><span class="note">Graph: energy density against</span><div class="seg" id="p_x"><button data-v="areal" class="on">areal capacity</button><button data-v="layers">number of layers</button></div></div>
+  <div class="fig" id="pc_chart"></div>
+  <details><summary>Method and worked example</summary>
+    <div class="formula">positive areal cap. (mAh/cm²) = loading × capacity / 1000
+negative areal cap.           = N/P × positive areal cap.  → sets negative loading
+capacity (Ah)    = 2 n × A_pos × positive areal cap. / 1000     (positive-limited)
+cell voltage     = V_pos − V_neg      (average, vs the metal)
+coating thickness (µm) = loading / active fraction / coating density × 10
+layers: n double-sided positives, n + 1 negatives (the two outer ones coated on one side),
+        2 n + 2 separator sheets
+stack mass  = coatings + foils + separators + electrolyte
+cell mass   = stack + pouch foil (two sheets incl. seal) + tabs
+Wh/L        = energy / [(W+2·overhang+2·seal) × (H+2·overhang+2·seal) × (stack + 2 pouch foil)]</div>
+    <p><b>Example (the default values):</b> NMC811 at 200 mAh/g and 18 mg/cm² gives 3.6 mAh/cm². With graphite at N/P 1.1 and ten 60 × 80 mm layers, the cell holds about 3.5 Ah at 3.68 V, about 12.7 Wh. It weighs about 45 g, which is about 280 Wh/kg. With one layer and the same package, the same electrodes give about 155 Wh/kg: the package and tabs no longer have many layers to share them. This is why single-layer lab pouches cannot show "cell-level" energy density.</p>
+    <p class="note">Numbers are estimates for design and teaching. Real cells also lose capacity in formation, need extra electrolyte for wetting, and have heavier tabs and wider seals. Report which masses you included whenever you quote Wh/kg.</p>
+  </details>
+  <div class="learn"><span>Lecture 20 · Energy: mAh to Wh and Wh/kg (coming soon)</span><span>Lecture 21 · Energy at every level (coming soon)</span><span>Lecture 22 · Volumetric energy (coming soon)</span></div>
+</section>
+
+<!-- Library -->
+<section class="tool" id="library">
+  <h2>Materials library</h2>
+  <p class="sub">Li-ion, Na-ion and Zn-ion electrode materials. The calculators above use these values; you can always type your own.</p>
+  <div class="row" style="margin-top:0">
+    <div class="seg" id="lib_ion"><button data-v="all" class="on">All</button><button data-v="Li">Li-ion</button><button data-v="Na">Na-ion</button><button data-v="Zn">Zn-ion</button></div>
+    <div class="seg" id="lib_role"><button data-v="all" class="on">Both</button><button data-v="cathode">Positive</button><button data-v="anode">Negative</button></div>
+    <input id="lib_q" placeholder="Search…" style="max-width:220px">
+  </div>
+  <div class="tablewrap" style="margin-top:10px"><table>
+    <thead><tr><th>Material</th><th class="hide-m">Type</th><th class="n">Theor.<br>mAh/g</th><th class="n">Typical<br>mAh/g</th><th class="n">Avg V<br>vs M</th><th class="hide-m">What the source reports</th><th>Check</th></tr></thead>
+    <tbody id="lib_body"></tbody>
+  </table></div>
+  <p class="note"><b>How to read this.</b> <i>Theoretical</i> values are not copied from papers: they are calculated here with Faraday's law, Q = nF / (3.6 M), from the formula and the number of electrons n shown under each name. You can check any of them with tool 5. <i>Typical</i> capacities and voltages were checked one by one against the open sources listed under References (checked 30 November 2026). The <b>Check</b> column says what happened: <span class="st ok">✓ checked</span> the value matches the source; <span class="st adj">✓ set to source</span> the value was changed to what the source reports; <span class="st un">not checked</span> no open source with that number was found yet, so treat it as an indicative value. Capacities depend on voltage window, rate, particle size and temperature: always use your own measured value in a paper. Zn-ion cathode mechanisms (Zn²⁺ vs H⁺ insertion, dissolution and deposition) are still debated.</p>
+  <div class="learn"><span>Lecture 27 · Cathode materials compared (coming soon)</span><span>Lecture 28 · Anode materials compared (coming soon)</span><span>Lecture 29 · Beyond Li-ion (coming soon)</span></div>
+</section>
+
+<section class="tool" id="author">
+  <h2>Related work by the author</h2>
+  <p class="sub">Papers by Richa Chaudhary on reporting battery data, carbon-fibre electrodes and structural batteries, and the lecture notes these tools go with.</p>
+  <ol class="refs"><li>R. Chaudhary. Academic battery passports for the regulatory era of energy storage. <i>Joule</i> 10 (2026) 102571. <a href="https://doi.org/10.1016/j.joule.2026.102571" target="_blank" rel="noopener">doi:10.1016/j.joule.2026.102571</a></li><li>R. Chaudhary, J. Xu, Z. Xia, L. E. Asp. Unveiling the multifunctional carbon fiber structural battery. <i>Advanced Materials</i> 36 (2024). <a href="https://doi.org/10.1002/adma.202409725" target="_blank" rel="noopener">doi:10.1002/adma.202409725</a></li><li>R. Chaudhary, R. Tavano, J. Xu, L. E. Asp. Lithium-ion transport in carbon fibers for structural batteries. <i>Advanced Energy and Sustainability Research</i> 7 (2025). <a href="https://doi.org/10.1002/aesr.202500377" target="_blank" rel="noopener">doi:10.1002/aesr.202500377</a></li><li>R. Chaudhary, N. A. A. Sutrisnoh, K. K. Chan, M. Srinivasan, L. E. Asp. High-energy cathode in carbon fibre structural battery. <i>Composites Part B: Engineering</i> 304 (2025) 112629. <a href="https://doi.org/10.1016/j.compositesb.2025.112629" target="_blank" rel="noopener">doi:10.1016/j.compositesb.2025.112629</a></li><li>R. Chaudhary, J. Xu, V. Chaudhary, L. E. Asp. Structural batteries from concept to deployment. <i>Joule</i> 10 (2026) 102572. <a href="https://doi.org/10.1016/j.joule.2026.102572" target="_blank" rel="noopener">doi:10.1016/j.joule.2026.102572</a></li><li>R. Chaudhary. Battery Science for Researchers: lecture notes and slides. Zenodo. <a href="https://doi.org/10.5281/zenodo.24642878" target="_blank" rel="noopener">doi:10.5281/zenodo.24642878</a></li></ol>
+</section>
+
+<section class="tool" id="references">
+  <h2>References</h2>
+  <p class="sub">Sources for the materials library, checked 30 November 2026. Theoretical capacities are calculated on this page.</p>
+  <ol class="refs">
+    <li id="ref1">A. Manthiram. A reflection on lithium-ion battery cathode chemistry. <i>Nature Communications</i> 11 (2020) 1550. <a href="https://doi.org/10.1038/s41467-020-15355-0" target="_blank" rel="noopener">doi:10.1038/s41467-020-15355-0</a></li>
+    <li id="ref2">K. C. Kam, M. M. Doeff (Lawrence Berkeley National Laboratory). Electrode materials for lithium ion batteries. <i>Material Matters</i>, Sigma-Aldrich. <a href="https://b2b.sigmaaldrich.com/US/en/technical-documents/technical-article/materials-science-and-engineering/batteries-supercapacitors-and-fuel-cells/electrode-materials-for-lithium-ion-batteries" target="_blank" rel="noopener">online article</a></li>
+    <li id="ref3">Flores et al. Half-cell pseudo-OCV dataset (SINTEF): LFP, graphite, Si, NMC111/532, LNMO. Zenodo, CC BY 4.0. <a href="https://doi.org/10.5281/zenodo.20086298" target="_blank" rel="noopener">doi:10.5281/zenodo.20086298</a></li>
+    <li id="ref4">M. N. Obrovac, V. L. Chevrier. Alloy negative electrodes for Li-ion batteries. <i>Chemical Reviews</i> 114 (2014) 11444–11502. <a href="https://doi.org/10.1021/cr500207g" target="_blank" rel="noopener">doi:10.1021/cr500207g</a></li>
+    <li id="ref5">J.-T. Han, Y.-H. Huang, J. B. Goodenough. New anode framework for rechargeable lithium batteries. <i>Chemistry of Materials</i> 23 (2011) 2027–2029. <a href="https://doi.org/10.1021/cm200441h" target="_blank" rel="noopener">doi:10.1021/cm200441h</a></li>
+    <li id="ref6">J.-Y. Hwang, S.-T. Myung, Y.-K. Sun. Sodium-ion batteries: present and future. <i>Chemical Society Reviews</i> 46 (2017) 3529–3614. <a href="https://doi.org/10.1039/C6CS00776G" target="_blank" rel="noopener">doi:10.1039/C6CS00776G</a></li>
+    <li id="ref7">Q. Yin, W. Lu, Z. Chen. Breaking through the thick-electrode barrier: rational design for high-loading Zn–MnO₂ batteries. <i>EES Batteries</i> 2 (2026) 405–424. <a href="https://doi.org/10.1039/d5eb00216h" target="_blank" rel="noopener">doi:10.1039/d5eb00216h</a></li>
+    <li id="ref8">Y. Zhang, E. H. Ang, K. N. Dinh, K. Rui, H. Lin, J. Zhu, Q. Yan. Recent advances in vanadium-based cathode materials for rechargeable zinc ion batteries. <i>Materials Chemistry Frontiers</i> (2020). <a href="https://doi.org/10.1039/D0QM00577K" target="_blank" rel="noopener">doi:10.1039/D0QM00577K</a></li>
+    <li id="ref9">L. Zhang, L. Chen, X. Zhou, Z. Liu. Towards high-voltage aqueous metal-ion batteries beyond 1.5 V: the zinc/zinc hexacyanoferrate system. <i>Advanced Energy Materials</i> 5 (2015) 1400930. <a href="https://doi.org/10.1002/aenm.201400930" target="_blank" rel="noopener">doi:10.1002/aenm.201400930</a></li>
+    <li id="ref10">N. Nitta, F. Wu, J. T. Lee, G. Yushin. Li-ion battery materials: present and future. <i>Materials Today</i> 18 (2015) 252–264. <a href="https://doi.org/10.1016/j.mattod.2014.10.040" target="_blank" rel="noopener">doi:10.1016/j.mattod.2014.10.040</a> (general background; its tables could not be opened for this check)</li>
+  </ol>
+</section>
+
+<section class="tool" id="about">
+  <h2>About these tools</h2>
+  <p>Made by <a href="/">Dr Richa Chaudhary</a> to go with the lecture series <i>Battery Science for Researchers</i> (videos coming soon on YouTube). Lecture notes and slides: <a href="https://doi.org/10.5281/zenodo.24642878" target="_blank" rel="noopener">doi:10.5281/zenodo.24642878</a>.</p>
+  <p class="note">Nothing you type leaves your device: all calculations run in your browser. To use the tools offline, open this page once while online; on a phone, choose "Add to Home Screen". These tools are for research and teaching. Check numbers against your own measurements, and follow your lab's safety rules. Found an error or want a tool added? Email <a href="mailto:richac@chalmers.se">richac@chalmers.se</a>.</p>
+  <p class="note">Version 1.0 · 30 November 2026</p>
+</section>
+</main>
+<footer>© 2026 Richa Chaudhary · Text and data CC BY 4.0</footer>
+
+<script>
+const MATS = [{"id": "LCO", "name": "LiCoO₂ (LCO)", "ion": "Li", "role": "cathode", "theo": 274, "prac": 140, "v": 3.9, "note": "~0.55 Li usable to 4.2 V; more to 4.45 V", "formula": "LiCoO2", "n": 1, "ref": [1, 2], "status": "adj", "src": "~140 mAh/g (½ Li to 4.2 V), ~3.9–4 V [1,2]"}, {"id": "NMC111", "name": "NMC111", "ion": "Li", "role": "cathode", "theo": 278, "prac": 160, "v": 3.7, "note": "to 4.3 V", "formula": "LiNi0.333Mn0.333Co0.333O2", "n": 1, "ref": [10], "status": "un", "src": "not checked against an open source"}, {"id": "NMC532", "name": "NMC532", "ion": "Li", "role": "cathode", "theo": 278, "prac": 180, "v": 3.83, "note": "to 4.3 V", "formula": "LiNi0.5Mn0.3Co0.2O2", "n": 1, "ref": [3], "status": "adj", "src": "180 mAh/g, average 3.83 V (very slow pseudo-OCV test) [3]"}, {"id": "NMC622", "name": "NMC622", "ion": "Li", "role": "cathode", "theo": 277, "prac": 180, "v": 3.75, "note": "to 4.3 V", "formula": "LiNi0.6Mn0.2Co0.2O2", "n": 1, "ref": [10], "status": "un", "src": "not checked against an open source"}, {"id": "NMC811", "name": "NMC811", "ion": "Li", "role": "cathode", "theo": 276, "prac": 200, "v": 3.8, "note": "to 4.3 V", "formula": "LiNi0.8Mn0.1Co0.1O2", "n": 1, "ref": [10], "status": "un", "src": "not checked against an open source"}, {"id": "NCA", "name": "NCA", "ion": "Li", "role": "cathode", "theo": 279, "prac": 190, "v": 3.8, "note": "to 4.3 V", "formula": "LiNi0.8Co0.15Al0.05O2", "n": 1, "ref": [2], "status": "adj", "src": "180–200 mAh/g, 3.8 V [2]"}, {"id": "LNO", "name": "LiNiO₂ (LNO)", "ion": "Li", "role": "cathode", "theo": 275, "prac": 220, "v": 3.8, "note": "to 4.3 V", "formula": "LiNiO2", "n": 1, "ref": [10], "status": "un", "src": "not checked against an open source"}, {"id": "LMO", "name": "LiMn₂O₄ (LMO)", "ion": "Li", "role": "cathode", "theo": 148, "prac": 120, "v": 4.0, "note": "4 V plateau only", "formula": "LiMn2O4", "n": 1, "ref": [1, 2], "status": "ok", "src": "<130 mAh/g, 4 V [1]; theoretical 148 [2]"}, {"id": "LNMO", "name": "LiNi₀.₅Mn₁.₅O₄ (LNMO)", "ion": "Li", "role": "cathode", "theo": 147, "prac": 135, "v": 4.7, "note": "high-voltage spinel", "formula": "LiNi0.5Mn1.5O4", "n": 1, "ref": [1], "status": "ok", "src": "~135 mAh/g, ~4.7 V [1]"}, {"id": "LFP", "name": "LiFePO₄ (LFP)", "ion": "Li", "role": "cathode", "theo": 170, "prac": 160, "v": 3.42, "note": "flat plateau ~3.42 V", "formula": "LiFePO4", "n": 1, "ref": [2, 3], "status": "ok", "src": "159.5 mAh/g, plateau 3.42 V [3]; 170 theoretical, 3.45 V [2]"}, {"id": "LMFP", "name": "LiMn₀.₆Fe₀.₄PO₄ (LMFP)", "ion": "Li", "role": "cathode", "theo": 170, "prac": 150, "v": 3.8, "note": "two plateaus", "formula": "LiMn0.6Fe0.4PO4", "n": 1, "ref": [10], "status": "un", "src": "not checked against an open source"}, {"id": "LRMO", "name": "Li-rich Mn oxide (LMR)", "ion": "Li", "role": "cathode", "theo": 377, "prac": 250, "v": 3.6, "note": "theoretical assumes all 1.2 Li; voltage fades", "formula": "Li1.2Ni0.13Co0.13Mn0.54O2", "n": 1.2, "ref": [1], "status": "ok", "src": "up to ~300 mAh/g reported (upper value) [1]; 250 used as typical"}, {"id": "S", "name": "Sulfur (Li–S)", "ion": "Li", "role": "cathode", "theo": 1672, "prac": 1000, "v": 2.1, "note": "S → Li₂S; per g S", "formula": "S", "n": 2, "ref": [10], "status": "un", "src": "not checked against an open source"}, {"id": "GR", "name": "Graphite", "ion": "Li", "role": "anode", "theo": 372, "prac": 350, "v": 0.12, "note": "LiC₆; per g C", "formula": "C6", "n": 1, "ref": [2, 3], "status": "ok", "src": "350 mAh/g, average 0.12 V [3]; 372 theoretical, 0.1 V [2]"}, {"id": "HCLi", "name": "Hard carbon (Li)", "ion": "Li", "role": "anode", "theo": null, "prac": 300, "v": 0.3, "note": "no single formula; theoretical not defined", "formula": null, "n": null, "ref": [10], "status": "un", "src": "not checked against an open source"}, {"id": "LTO", "name": "Li₄Ti₅O₁₂ (LTO)", "ion": "Li", "role": "anode", "theo": 175, "prac": 165, "v": 1.55, "note": "zero-strain", "formula": "Li4Ti5O12", "n": 3, "ref": [2], "status": "ok", "src": "175 mAh/g, 1.5 V [2]; 165 used as typical lab value"}, {"id": "TNO", "name": "TiNb₂O₇ (TNO)", "ion": "Li", "role": "anode", "theo": 388, "prac": 280, "v": 1.6, "note": "", "formula": "TiNb2O7", "n": 5, "ref": [5], "status": "ok", "src": "~280 mAh/g at 0.1C [5]; theoretical 388 (5 e⁻)"}, {"id": "SI", "name": "Silicon", "ion": "Li", "role": "anode", "theo": 3579, "prac": 3000, "v": 0.4, "note": "Li₁₅Si₄; practical depends strongly on cut-off", "formula": "Si", "n": 3.75, "ref": [4], "status": "un", "src": "theoretical 3579 (Li₁₅Si₄) confirmed [4]; practical value not checked"}, {"id": "SIOX", "name": "SiOₓ (x≈1)", "ion": "Li", "role": "anode", "theo": null, "prac": 1500, "v": 0.45, "note": "depends on x and prelithiation", "formula": null, "n": null, "ref": [4], "status": "un", "src": "not checked against an open source"}, {"id": "SN", "name": "Tin", "ion": "Li", "role": "anode", "theo": 993, "prac": 800, "v": 0.5, "note": "Li₂₂Sn₅", "formula": "Sn", "n": 4.4, "ref": [4], "status": "un", "src": "theoretical 993 (Li₂₂Sn₅) confirmed [4]; practical value not checked"}, {"id": "LIM", "name": "Lithium metal", "ion": "Li", "role": "anode", "theo": 3862, "prac": null, "v": 0.0, "note": "practical = Li you add; check excess", "formula": "Li", "n": 1, "ref": [4], "status": "ok", "src": "3860 mAh/g theoretical (calculated)"}, {"id": "NVP", "name": "Na₃V₂(PO₄)₃ (NVP)", "ion": "Na", "role": "cathode", "theo": 118, "prac": 93, "v": 3.4, "note": "2 Na per f.u.", "formula": "Na3V2(PO4)3", "n": 2, "ref": [6], "status": "adj", "src": "93 mAh/g experimental, 117.6 theoretical; plateau ~3.4 V [6]"}, {"id": "NVPF", "name": "Na₃V₂(PO₄)₂F₃ (NVPF)", "ion": "Na", "role": "cathode", "theo": 128, "prac": 120, "v": 3.8, "note": "2 Na per f.u.", "formula": "Na3V2(PO4)2F3", "n": 2, "ref": [6], "status": "ok", "src": "~120 mAh/g; plateaus 3.7 and 4.2 V [6]"}, {"id": "NFPP", "name": "Na₄Fe₃(PO₄)₂P₂O₇ (NFPP)", "ion": "Na", "role": "cathode", "theo": 129, "prac": 105, "v": 3.2, "note": "3 Na per f.u.", "formula": "Na4Fe3(PO4)2P2O7", "n": 3, "ref": [6], "status": "adj", "src": "105 mAh/g, 3.2 V [6]"}, {"id": "PW", "name": "Prussian white Na₂Fe[Fe(CN)₆]", "ion": "Na", "role": "cathode", "theo": 171, "prac": 120, "v": 3.0, "note": "water content lowers real capacity", "formula": "Na2Fe2(CN)6", "n": 2, "ref": [6], "status": "adj", "src": "FeFe(CN)₆-type ~120 mAh/g, 3.1 V charge / 2.8 V discharge [6]"}, {"id": "NFM", "name": "O3 NaNi⅓Fe⅓Mn⅓O₂ (NFM)", "ion": "Na", "role": "cathode", "theo": 241, "prac": 120, "v": 3.1, "note": "theoretical assumes 1 Na", "formula": "NaNi0.333Fe0.333Mn0.333O2", "n": 1, "ref": [6], "status": "adj", "src": "120 mAh/g in 2–4 V half cell [6]; voltage not given"}, {"id": "P2NM", "name": "P2 Na₂/₃Ni⅓Mn⅔O₂", "ion": "Na", "role": "cathode", "theo": 173, "prac": 160, "v": 3.5, "note": "to ~4.3 V", "formula": "Na0.667Ni0.333Mn0.667O2", "n": 0.667, "ref": [6], "status": "adj", "src": "~160 mAh/g in 2.0–4.5 V, average 3.5 V; ~80 mAh/g in 2.3–4.1 V [6]"}, {"id": "HC", "name": "Hard carbon (Na)", "ion": "Na", "role": "anode", "theo": null, "prac": 300, "v": 0.1, "note": "no single formula; theoretical not defined", "formula": null, "n": null, "ref": [6], "status": "adj", "src": "~300 mAh/g at nearly 0 V vs Na [6]"}, {"id": "NTP", "name": "NaTi₂(PO₄)₃ (NTP)", "ion": "Na", "role": "anode", "theo": 133, "prac": 125, "v": 2.1, "note": "aqueous Na-ion anode", "formula": "NaTi2(PO4)3", "n": 2, "ref": [6], "status": "un", "src": "not given in [6]; not checked"}, {"id": "NTO", "name": "Na₂Ti₃O₇", "ion": "Na", "role": "anode", "theo": 178, "prac": 89, "v": 0.25, "note": "2 Na per f.u.", "formula": "Na2Ti3O7", "n": 2, "ref": [6], "status": "adj", "src": "89 mAh/g reversible, theoretical 177, ~0.2–0.3 V [6]"}, {"id": "SNNa", "name": "Tin (Na)", "ion": "Na", "role": "anode", "theo": 847, "prac": 413, "v": 0.3, "note": "Na₁₅Sn₄", "formula": "Sn", "n": 3.75, "ref": [6], "status": "adj", "src": "413 mAh/g (Sn@C), theoretical 847 [6]"}, {"id": "SB", "name": "Antimony", "ion": "Na", "role": "anode", "theo": 660, "prac": 631, "v": 0.6, "note": "Na₃Sb", "formula": "Sb", "n": 3, "ref": [6], "status": "adj", "src": "631 mAh/g (Sb–C fibres, C/15), theoretical 660 [6]; voltage not given"}, {"id": "NAM", "name": "Sodium metal", "ion": "Na", "role": "anode", "theo": 1166, "prac": null, "v": 0.0, "note": "practical = Na you add", "formula": "Na", "n": 1, "ref": [6], "status": "ok", "src": "1166 mAh/g theoretical (calculated)"}, {"id": "MNO2", "name": "MnO₂ (α/δ)", "ion": "Zn", "role": "cathode", "theo": 308, "prac": 250, "v": 1.35, "note": "1 e⁻ Mn⁴⁺/Mn³⁺; mechanism debated", "formula": "MnO2", "n": 1, "ref": [7], "status": "un", "src": "[7] gives 617 mAh/g for a 2 e⁻ (dissolution–deposition) reaction and >1.2 V; the 1 e⁻ value 308 is shown here; practical value not checked"}, {"id": "V2O5", "name": "V₂O₅", "ion": "Zn", "role": "cathode", "theo": 589, "prac": 400, "v": 0.8, "note": "theoretical for V⁵⁺→V³⁺ (4 e⁻); real use is usually below this", "formula": "V2O5", "n": 4, "ref": [7, 8], "status": "adj", "src": "401 mAh/g at 100 mA/g, 0.3–1.5 V [8]; theoretical 589, average 0.6–0.8 V [7]"}, {"id": "VO2", "name": "VO₂(B)", "ion": "Zn", "role": "cathode", "theo": 323, "prac": 357, "v": 0.7, "note": "", "formula": "VO2", "n": 1, "ref": [8], "status": "adj", "src": "357 mAh/g at 50 mA/g, 0.3–1.5 V [8]: above the 1 e⁻ value, so more than V⁴⁺/V³⁺ or H⁺ co-insertion contributes"}, {"id": "NVO", "name": "NH₄V₄O₁₀", "ion": "Zn", "role": "cathode", "theo": 491, "prac": 350, "v": 0.8, "note": "theoretical for V⁴·⁷⁵⁺→V³⁺ (7 e⁻); real use is usually below this", "formula": "(NH4)V4O10", "n": 7, "ref": [8], "status": "un", "src": "[8] gives 255.5 mAh/g only at 10 A/g; low-rate value not checked"}, {"id": "ZNHCF", "name": "Zinc hexacyanoferrate", "ion": "Zn", "role": "cathode", "theo": 86, "prac": 65, "v": 1.7, "note": "theoretical for 2 e⁻ per formula", "formula": "Zn3(Fe(CN)6)2", "n": 2, "ref": [9], "status": "ok", "src": "65.4 mAh/g at 60 mA/g, 1.7 V [9]"}, {"id": "ZN", "name": "Zinc metal", "ion": "Zn", "role": "anode", "theo": 820, "prac": null, "v": 0.0, "note": "5855 mAh/cm³; practical = Zn you add", "formula": "Zn", "n": 2, "ref": [7], "status": "ok", "src": "100 µm Zn ≈ 58.5 mAh/cm² [7]; matches 820 mAh/g × 7.14 g/cm³"}];
+const AW={H:1.008,He:4.0026,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,K:39.098,Ca:40.078,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.630,Se:78.971,Br:79.904,Sr:87.62,Y:88.906,Zr:91.224,Nb:92.906,Mo:95.95,Ag:107.87,In:114.82,Sn:118.71,Sb:121.76,Te:127.60,I:126.90,Cs:132.91,Ba:137.33,La:138.91,Ce:140.12,W:183.84,Bi:208.98};
+const F=96485.33;
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:NaN};
+function fmt(x,d){if(!isFinite(x))return '–';const a=Math.abs(x);if(d===undefined)d=a>=100?1:a>=10?2:3;return x.toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:Math.min(d,a>=100?0:d)})}
+function curr(mA){if(!isFinite(mA))return '–';const a=Math.abs(mA);if(a<1)return fmt(mA*1000,a*1000>=100?1:2)+' µA';return fmt(mA,a>=100?1:3)+' mA'}
+function res(k,v,main){return `<div class="res${main?' main':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`}
+function msgs(el,list){$(el).innerHTML=list.map(([t,s])=>`<div class="msg ${t}">${s}</div>`).join('')}
+const ionName={Li:'Lithium-ion',Na:'Sodium-ion',Zn:'Zinc-ion'};
+const metalOf={Li:'Li',Na:'Na',Zn:'Zn'};
+
+function molar(f){
+  let i=0;const s=f.replace(/\s+/g,'').replace(/[·•]/g,'.');
+  function group(){let tot=0;
+    while(i<s.length){const c=s[i];
+      if(c==='('||c==='['){i++;const g=group();if(s[i]!==')'&&s[i]!==']')throw 'Unclosed bracket';i++;tot+=g*mult();}
+      else if(c===')'||c===']')return tot;
+      else if(c==='.'){i++;const k=mult();const g=group();tot+=k*g;return tot;}
+      else{const m=/^([A-Z][a-z]?)/.exec(s.slice(i));if(!m)throw `Cannot read "${s.slice(i,i+3)}"`;const el=m[1];if(!(el in AW))throw `Unknown element ${el}`;i+=el.length;tot+=AW[el]*mult();}
+    }return tot}
+  function mult(){const m=/^\d*\.?\d+/.exec(s.slice(i));if(m){i+=m[0].length;return parseFloat(m[0])}return 1}
+  const t=group();if(i<s.length)throw 'Unexpected ")"';return t;
+}
+
+function fillIon(sel){sel.innerHTML=Object.entries(ionName).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
+function fillMats(sel,ion,role,keep){const list=MATS.filter(m=>m.ion===ion&&(!role||m.role===role));
+  sel.innerHTML=list.map(m=>`<option value="${m.id}">${m.name}${role?'':' · '+(m.role==='cathode'?'positive':'negative')}</option>`).join('');
+  if(keep&&list.some(m=>m.id===keep))sel.value=keep;}
+const byId=id=>MATS.find(m=>m.id===id);
+
+
+/* ---- small chart helper (draws at real width, redraws on resize) ---- */
+const CH={};
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function niceTicks(a,b,n){const span=b-a||1;const step0=span/n;const p=Math.pow(10,Math.floor(Math.log10(step0)));const f=step0/p;const st=(f<1.5?1:f<3?2:f<7?5:10)*p;const t=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)t.push(+v.toFixed(10));t.d=Math.max(0,-Math.floor(Math.log10(st)+1e-9));return t}
+function chart(id,spec){CH[id]=spec;const el=$(id);if(!el)return;if(!spec){el.innerHTML='';return}
+  const W=Math.max(300,el.clientWidth||600),narrow=W<520,H=narrow?230:270,pl=narrow?44:56,pr=14,pt=14,pb=narrow?40:44;
+  const {x0,x1,y0,y1}=spec;const X=v=>pl+(W-pl-pr)*(v-x0)/(x1-x0),Y=v=>pt+(H-pt-pb)*(1-(v-y0)/(y1-y0));
+  const clampY=v=>Math.min(y1,Math.max(y0,v));
+  let g='';
+  (spec.bands||[]).forEach(b=>{const a=Y(Math.min(y1,b.to)),c=Y(Math.max(y0,b.from));if(c>a)g+=`<rect x="${pl}" y="${a}" width="${W-pl-pr}" height="${c-a}" fill="${b.color}" opacity="${b.op||0.13}"/>`+(b.label&&c-a>14?`<text x="${W-pr-6}" y="${a+13}" text-anchor="end" font-size="11" fill="${b.color}" stroke="var(--card)" stroke-width="4" paint-order="stroke">${b.label}</text>`:'')});
+  const yt=niceTicks(y0,y1,narrow?4:5);yt.forEach(t=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${spec.yfmt?spec.yfmt(t):t.toLocaleString('en-GB',{minimumFractionDigits:yt.d,maximumFractionDigits:yt.d})}</text>`});
+  const xt=niceTicks(x0,x1,narrow?4:6);xt.forEach(t=>{g+=`<text x="${X(t)}" y="${H-pb+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${spec.xfmt?spec.xfmt(t):t.toLocaleString('en-GB',{minimumFractionDigits:xt.d,maximumFractionDigits:xt.d})}</text>`});
+  (spec.hlines||[]).forEach(h=>{if(h.y>=y0&&h.y<=y1)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.color||'var(--muted)'}" stroke-dasharray="5 4"/><text x="${W-pr-6}" y="${Y(h.y)-5}" text-anchor="end" font-size="11" fill="${h.color||'var(--muted)'}" stroke="var(--card)" stroke-width="4" paint-order="stroke">${h.label||''}</text>`});
+  (spec.series||[]).forEach(se=>{const pts=se.pts.filter(p=>isFinite(p[1])).map(p=>`${X(p[0]).toFixed(1)},${Y(clampY(p[1])).toFixed(1)}`).join(' ');g+=`<polyline points="${pts}" fill="none" stroke="${se.color}" stroke-width="${se.w||2}" ${se.dash?`stroke-dasharray="${se.dash}"`:''} stroke-linejoin="round"/>`});
+  (spec.points||[]).forEach(p=>{if(!isFinite(p.x)||!isFinite(p.y))return;const px=X(Math.min(x1,Math.max(x0,p.x))),py=Y(clampY(p.y));const left=px>W*0.65;g+=`<circle cx="${px}" cy="${py}" r="6" fill="${p.color||'var(--accent2)'}" stroke="var(--card)" stroke-width="2"/><text x="${px+(left?-10:10)}" y="${py+18}" text-anchor="${left?'end':'start'}" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${p.label}</text>`});
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--muted)"/><line x1="${pl}" x2="${pl}" y1="${pt}" y2="${H-pb}" stroke="var(--muted)"/>`;
+  g+=`<text x="${(pl+W-pr)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${spec.xlabel}</text><text transform="translate(12 ${(pt+H-pb)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">${spec.ylabel}</text>`;
+  const leg=(spec.series||[]).filter(s=>s.label);
+  const legend=leg.length?`<div class="legend">${leg.map(s=>`<span><i style="background:${s.color}${s.dash?';opacity:.7':''}"></i>${s.label}</span>`).join('')}</div>`:'';
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${spec.aria||''}">${g}</svg>${legend}`;}
+const ro=new ResizeObserver(()=>{for(const k in CH)chart(k,CH[k])});
+['l_chart','n_chart','e_proj_chart'].forEach(i=>ro.observe($(i)));
+
+
+/* ---- electrode shape widget: coin / pouch / area ---- */
+function initShapes(){document.querySelectorAll('.shape').forEach(sh=>{const A=sh.querySelector('input[id]');
+  const upd=fire=>{const k=sh.querySelector('.shk').value;sh.querySelector('.s-coin').classList.toggle('hide',k!=='coin');sh.querySelector('.s-pouch').classList.toggle('hide',k!=='pouch');A.readOnly=k!=='area';A.classList.toggle('ro',k!=='area');
+    if(k==='coin'){const d=parseFloat(sh.querySelector('.sd').value);A.value=+(Math.PI*(d/20)**2).toFixed(4)}
+    if(k==='pouch'){A.value=+(parseFloat(sh.querySelector('.sw').value)*parseFloat(sh.querySelector('.sl').value)/100).toFixed(4)}
+    if(fire)A.dispatchEvent(new Event('input',{bubbles:true}))};
+  sh.querySelectorAll('.shk,.sd,.sw,.sl').forEach(e=>e.addEventListener('input',()=>upd(true)));sh._upd=upd;upd(false)})}
+function copyShape(fromId,toId){const f=$(fromId).closest('.shape'),t=$(toId).closest('.shape');['.shk','.sd','.sw','.sl'].forEach(s=>t.querySelector(s).value=f.querySelector(s).value);$(toId).value=$(fromId).value;t._upd(false)}
+function setArea(id,a){const t=$(id).closest('.shape');t.querySelector('.shk').value='area';$(id).value=a;t._upd(false)}
+
+
+/* ---- "how this was calculated" boxes ---- */
+function explain(id,title,rows){const el=$(id);if(!el)return;const was=el.querySelector('details');const open=was?was.open:true;
+  el.innerHTML=`<details class="steps"${open?' open':''}><summary>${title||'How this was calculated, with your numbers'}</summary><ol>${rows.filter(Boolean).map(r=>`<li>${r}</li>`).join('')}</ol></details>`}
+const q=(x,d)=>`<b>${fmt(x,d)}</b>`;
+function shapeTxt(id,name){const sh=$(id).closest('.shape');if(!sh)return `${name} = ${q(num(id),3)} cm²`;const k=sh.querySelector('.shk').value,A=num(id);
+  if(k==='coin'){const d=parseFloat(sh.querySelector('.sd').value);return `${name} (coin): π × (d / 20)² = π × (${fmt(d,2)} mm / 20)² = ${q(A,3)} cm² <span class="why">d/20 turns a diameter in mm into a radius in cm</span>`}
+  if(k==='pouch'){const w=parseFloat(sh.querySelector('.sw').value),l=parseFloat(sh.querySelector('.sl').value);return `${name} (pouch): W × L / 100 = ${fmt(w,2)} mm × ${fmt(l,2)} mm / 100 = ${q(A,3)} cm² <span class="why">÷100 turns mm² into cm²</span>`}
+  return `${name}: entered directly = ${q(A,3)} cm²`}
+
+/* ---- 1 loading ---- */
+function lSetCap(){const m=byId($('l_mat').value);const b=$('l_basis').value;
+  if(b==='custom')return;const v=b==='theo'?m.theo:m.prac;$('l_cap').value=v??'';}
+function calcL(){
+  const m=byId($('l_mat').value),cap=num('l_cap'),tm=num('l_m'),fm=num('l_f'),x=num('l_x');
+  const out=[],w=[];
+  const area=num('l_A');const coat=tm-fm;const act=coat*x/100;const load=act/area;const areal=load*cap/1000;const disc=act*cap/1000;
+  if(!(area>0))w.push(['bad','Enter the electrode size (diameter, W × L, or area).']);
+  if(!(tm>0)||!(fm>=0))w.push(['bad','Enter both masses in mg.']);
+  else if(coat<=0)w.push(['bad','The electrode is not heavier than the bare foil. Check the masses, or the foil disc is a different size.']);
+  if(x>100||x<=0)w.push(['bad','Active material must be between 0 and 100 wt%.']);
+  if(!(cap>0))w.push(['bad',m&&(m.theo==null&&$('l_basis').value==='theo')?'This material has no single formula, so there is no theoretical value. Use the typical value or your own.':'Enter a specific capacity.']);
+  if(m&&m.theo&&cap>m.theo*1.02)w.push(['warn',`${fmt(cap,0)} mAh/g is above the theoretical ${m.theo} mAh/g for ${m.name}. Check the material or the mass basis.`]);
+  if(m&&m.role==='anode'&&m.prac==null)w.push(['warn','For a metal foil electrode, mass loading is not usually reported this way. Report foil thickness and capacity of metal instead.']);
+  if(isFinite(load)&&load>0){if(load<1.5)w.push(['warn',`Loading ${fmt(load,2)} mg/cm² is very low. Rate and cycling will look much better than in a practical electrode. State it clearly.`]);
+    if(load>40)w.push(['warn','Loading above 40 mg/cm² is unusual for a coin cell. Check the masses.']);
+    if(isFinite(areal)&&areal>0&&areal<0.5)w.push(['warn',`Areal capacity ${fmt(areal,2)} mAh/cm² is far below practical cells (about 3–4 mAh/cm²).`]);
+    if(w.length===0)w.push(['ok','Checks passed. Report: active loading, areal capacity, the capacity basis you used, and the disc size.']);}
+  $('l_out').innerHTML=res('Electrode area',fmt(area,3)+' cm²')+res('Coating mass',fmt(coat,2)+' mg')+res('Active mass',fmt(act,2)+' mg')+res('Active loading',fmt(load,2)+' mg/cm²',1)+res('Areal capacity',fmt(areal,2)+' mAh/cm²',1)+res('Electrode capacity',fmt(disc,3)+' mAh');
+  msgs('l_msg',w);
+  explain('l_steps',null,[shapeTxt('l_A','Electrode area'),
+   `Coating mass = electrode mass − bare foil mass = ${fmt(tm,3)} mg − ${fmt(fm,3)} mg = ${q(coat,3)} mg`,
+   `Active mass = coating mass × active fraction = ${fmt(coat,3)} mg × ${fmt(x,2)} / 100 = ${q(act,3)} mg`,
+   `Active loading = active mass ÷ area = ${fmt(act,3)} mg ÷ ${fmt(area,3)} cm² = ${q(load,3)} mg/cm²`,
+   `Areal capacity = loading × specific capacity ÷ 1000 = ${fmt(load,3)} mg/cm² × ${fmt(cap,1)} mAh/g ÷ 1000 = ${q(areal,3)} mAh/cm² <span class="why">÷1000 because the loading is in mg but the capacity is per g</span>`,
+   `Electrode capacity = active mass × specific capacity ÷ 1000 = ${fmt(act,3)} mg × ${fmt(cap,1)} mAh/g ÷ 1000 = ${q(disc,4)} mAh`]);
+  calcL.last={area,act,load,disc,cap};
+  if(cap>0){const xm=Math.max(30,isFinite(load)?load*1.3:30);const ym=Math.max(5,xm*cap/1000*1.05,isFinite(areal)?areal*1.2:0);
+    const ser=[{pts:[[0,0],[xm,xm*cap/1000]],color:'var(--accent)',w:2.4,label:`${m?m.name:'material'} at ${fmt(cap,0)} mAh/g`}];
+    if(m&&m.theo&&Math.abs(m.theo-cap)>1)ser.push({pts:[[0,0],[xm,xm*m.theo/1000]],color:'var(--muted)',dash:'5 4',label:`theoretical ${m.theo} mAh/g`});
+    chart('l_chart',{x0:0,x1:xm,y0:0,y1:Math.min(ym,xm*Math.max(cap,m&&m.theo||0)/1000*1.05||ym),xlabel:'Active loading (mg/cm²)',ylabel:'Areal capacity (mAh/cm²)',aria:'Areal capacity versus loading',
+      bands:[{from:3,to:4,color:'var(--ok)',label:'commercial-like 3–4 mAh/cm²'},{from:0,to:1,color:'var(--warn)',label:'below 1 mAh/cm²'}],series:ser,points:[{x:load,y:areal,label:'your electrode'}]});}
+  else chart('l_chart',null);
+}
+
+/* ---- 2 C-rate ---- */
+function parseRate(s){s=(s||'').trim().replace(/\s/g,'').replace(',','.');let m;
+  if((m=/^C\/(\d*\.?\d+)$/i.exec(s)))return 1/parseFloat(m[1]);
+  if((m=/^(\d*\.?\d+)C$/i.exec(s)))return parseFloat(m[1]);
+  if((m=/^(\d*\.?\d+)\/(\d*\.?\d+)C?$/i.exec(s)))return parseFloat(m[1])/parseFloat(m[2]);
+  if((m=/^(\d*\.?\d+)$/.exec(s)))return parseFloat(m[1]);return NaN}
+function calcC(){const cap=num('c_cap'),r=parseRate($('c_rate').value),mass=num('c_mass'),area=num('c_area');const w=[];
+  const I=cap*r;const t=1/r;
+  if(!(cap>0))w.push(['bad','Enter the capacity in mAh that defines 1C.']);
+  if(!(r>0))w.push(['bad','Write the C-rate as C/10, 0.1, 2C or 1/3C.']);
+  let html=res('Current to program',curr(I),1)+res('1C current',curr(cap))+res('Nominal time',isFinite(t)?(t>=1?fmt(t,2)+' h':fmt(t*60,1)+' min'):'–');
+  if(mass>0)html+=res('Specific current',fmt(I/(mass/1000),1)+' mA/g');
+  if(area>0)html+=res('Current density',fmt(I/area,3)+' mA/cm²');
+  if(isFinite(I)&&I>0){if(I<0.005)w.push(['warn','Below 5 µA many cycler channels lose accuracy. Check your channel range.']);
+    if(r>=5)w.push(['warn','At 5C and above, results depend strongly on loading and cell resistance. Report areal current density too.']);
+    if(!w.length)w.push(['ok','State the 1C definition in your methods, e.g. "1C = 160 mA/g (practical)".']);}
+  $('c_out').innerHTML=html;msgs('c_msg',w);
+  const rs=($('c_rate').value||'').trim();
+  explain('c_steps',null,[`C-rate "${rs}" means the cell would be fully charged or discharged in 1 / C-rate hours, so C-rate = ${q(r,4)} h⁻¹ <span class="why">C/10 = 1/10 = 0.1 h⁻¹ (10 hours); 2C = 2 h⁻¹ (30 minutes)</span>`,
+   `Current = capacity × C-rate = ${fmt(cap,4)} mAh × ${fmt(r,4)} h⁻¹ = ${q(I,4)} mA = ${curr(I)} <span class="why">mAh × 1/h = mA</span>`,
+   `Nominal time = 1 ÷ C-rate = 1 ÷ ${fmt(r,4)} h⁻¹ = ${q(t,3)} h`,
+   mass>0?`Specific current = current ÷ active mass = ${fmt(I,4)} mA ÷ (${fmt(mass,3)} mg ÷ 1000) = ${q(I/(mass/1000),2)} mA/g <span class="why">÷1000 turns mg into g</span>`:null,
+   area>0?`${shapeTxt('c_area','Electrode area')}`:null,
+   area>0?`Current density = current ÷ area = ${fmt(I,4)} mA ÷ ${fmt(area,3)} cm² = ${q(I/area,4)} mA/cm²`:null]);}
+
+/* ---- 3 N/P ---- */
+function nSet(which){const m=byId($(which==='c'?'n_cm':'n_am').value);$(which==='c'?'n_cc':'n_ac').value=m.prac??m.theo??'';}
+function calcN(){const cm=byId($('n_cm').value),am=byId($('n_am').value);
+  const cc=num('n_cc'),cl=num('n_cl'),ac=num('n_ac'),al=num('n_al');const w=[];
+  const ca=cl*cc/1000,aa=al*ac/1000;const carea=num('n_cA'),aarea=num('n_aA');
+  const np=aa/ca,npd=(aa*aarea)/(ca*carea);let html=res('Cathode areal capacity',fmt(ca,2)+' mAh/cm²')+res('Anode areal capacity',fmt(aa,2)+' mAh/cm²');
+  const metal=am&&am.prac==null;
+  if(metal){html+=res('Excess metal (areal)',isFinite(np)?fmt(np,2)+' ×':'–',1);
+    w.push(['warn',`${am.name}: enter the metal's capacity per cm² as loading × ${am.theo} mAh/g, or use foil thickness: 1 µm Li ≈ 0.206 mAh/cm², 1 µm Na ≈ 0.113 mAh/cm², 1 µm Zn ≈ 0.585 mAh/cm². Report the excess (e.g. 50 µm Li ≈ 3.4× for 3 mAh/cm²).`]);
+    if(np<1)w.push(['bad','Less metal than cathode capacity: the cell cannot deliver its full capacity.']);}
+  else{html+=res('N/P (areal)',fmt(np,2),1)+res('N/P (whole electrodes)',fmt(npd,2));
+    if(isFinite(np)){if(np<1)w.push(['bad',`N/P below 1: the anode fills before the cathode empties. ${metalOf[cm.ion]} metal can plate on the anode. Increase anode loading.`]);
+      else if(np<1.05)w.push(['warn','N/P between 1.00 and 1.05 leaves almost no margin for loading scatter or first-cycle loss.']);
+      else if(np<=1.25)w.push(['ok','N/P is in the usual range (about 1.05–1.2 for graphite-type anodes).']);
+      else w.push(['warn','N/P above 1.25 wastes anode, adds first-cycle loss and lowers energy density. Fine for tests, but report it.']);}
+    if(cm&&am&&cm.ion!==am.ion)w.push(['bad','Cathode and anode are for different battery types.']);
+    if(aarea<carea)w.push(['warn','The anode is smaller than the cathode. Cathode edges face no anode: plating risk at the edge. Make the anode slightly larger on every side.']);}
+  if(cm&&am&&cm.role===am.role)w.push(['bad','Pick a positive and a negative electrode.']);
+  $('n_out').innerHTML=html;msgs('n_msg',w);
+  explain('n_steps',null,[`Cathode areal capacity = loading × capacity ÷ 1000 = ${fmt(cl,3)} mg/cm² × ${fmt(cc,1)} mAh/g ÷ 1000 = ${q(ca,3)} mAh/cm²`,
+   `Anode areal capacity = ${fmt(al,3)} mg/cm² × ${fmt(ac,1)} mAh/g ÷ 1000 = ${q(aa,3)} mAh/cm²`,
+   metal?`For a metal anode the ratio ${fmt(aa,3)} ÷ ${fmt(ca,3)} = ${q(np,2)} is the excess of metal over what the cathode can use`:`N/P (areal) = anode areal capacity ÷ cathode areal capacity = ${fmt(aa,3)} ÷ ${fmt(ca,3)} = ${q(np,3)} <span class="why">this is the ratio where the electrodes face each other, the one that decides plating</span>`,
+   shapeTxt('n_cA','Cathode area'),shapeTxt('n_aA','Anode area'),
+   metal?null:`N/P (whole electrodes) = (${fmt(aa,3)} × ${fmt(aarea,3)}) ÷ (${fmt(ca,3)} × ${fmt(carea,3)}) = ${q(npd,3)} <span class="why">mAh of the whole anode ÷ mAh of the whole cathode; larger than the areal value when the anode is larger</span>`]);
+  if(!metal&&ca>0&&ac>0){const need=ca*1000/ac;const xm=Math.max(need*2,al*1.25);
+    chart('n_chart',{x0:0,x1:xm,y0:0,y1:Math.max(2,np*1.15),xlabel:'Anode active loading (mg/cm²)',ylabel:'N/P (areal)',aria:'N/P ratio versus anode loading',
+      bands:[{from:0,to:1,color:'var(--bad)',label:'N/P < 1: plating risk'},{from:1,to:1.05,color:'var(--warn)',op:.2},{from:1.05,to:1.2,color:'var(--ok)',op:.2,label:'usual 1.05–1.2'},{from:1.25,to:10,color:'var(--muted)',op:.1,label:'excess anode'}],
+      series:[{pts:[[0,0],[xm,xm*ac/1000/ca]],color:'var(--accent)',w:2.4,label:`${am.name} at ${fmt(ac,0)} mAh/g vs ${fmt(ca,2)} mAh/cm² cathode`}],
+      points:[{x:al,y:np,label:`N/P ${fmt(np,2)}`}]});}
+  else chart('n_chart',null);}
+
+/* ---- 4 CE ---- */
+const SAMPLE=`228.0, 200.6\n203.1, 200.0\n200.9, 199.8\n200.3, 199.5\n200.0, 199.2\n199.7, 198.9\n199.4, 198.7\n199.1, 198.4`;
+function calcE(){const lines=$('e_data').value.split(/\n/).map(l=>l.trim()).filter(Boolean);const rows=[],w=[];
+  lines.forEach((l,k)=>{const p=l.split(/[\s,;\t]+/).map(parseFloat).filter(isFinite);if(p.length>=2)rows.push([p[0],p[1]]);else w.push(['warn',`Line ${k+1} skipped: needs two numbers.`])});
+  const first=$('e_first').value;const ref=Math.max(1,parseInt($('e_ref').value)||1);const N=Math.max(1,parseInt($('e_proj').value)||1000);
+  if(rows.length<1){$('e_out').innerHTML='';$('e_chart').innerHTML='';msgs('e_msg',[['bad','Paste at least one cycle.']]);return}
+  const ce=rows.map(([a,b])=>b/a*100);
+  // capacity used for retention: discharge-type capacity
+  const capR=rows.map(r=>r[1]); // second step = discharge (cathode/full cell) or delithiation (anode half cell): the reversible capacity
+  const ice=ce[0];const r=Math.min(ref,rows.length);const after=ce.slice(r);const avg=after.length?after.reduce((s,x)=>s+x,0)/after.length:NaN;
+  const ret=capR[capR.length-1]/capR[r-1]*100;const proj=Math.pow(avg/100,N)*100;
+  let html=res('Initial CE (cycle 1)',fmt(ice,2)+' %',1)+res(`Average CE (cycles ${r+1}–${rows.length})`,after.length?fmt(avg,3)+' %':'–',1)+res(`Retention, cycle ${rows.length} vs ${r}`,fmt(ret,2)+' %')+res(`If CE stays at average: after ${N} cycles`,after.length?fmt(proj,1)+' %':'–');
+  if(ce.some(x=>x>100.5))w.push(['warn','Some cycles have CE above 100.5%. Check the order of steps (charge first or discharge first) or a broken cycle.']);
+  if(ref>rows.length)w.push(['warn','Reference cycle is beyond your data; using the last cycle.']);
+  if(isFinite(ice)&&ice<80)w.push(['warn','Initial CE below 80%: large first-cycle loss (SEI, irreversible reactions). In a full cell this ion loss is permanent.']);
+  if(after.length&&avg>=99.95)w.push(['warn','Average CE ≥ 99.95%: check that your cycler resolution supports this many digits, and whether a metal counter electrode is hiding losses.']);
+  if(!w.length)w.push(['ok','Report CE with two decimals, the reference cycle for retention, and the number of cells.']);
+  if(after.length&&avg<100)html+=res('Cycles to 80 % (at average CE)',fmt(Math.log(0.8)/Math.log(avg/100),0));
+  $('e_out').innerHTML=html;msgs('e_msg',w);drawE(capR,ce,r);
+  const c1=rows[0];
+  explain('e_steps',null,[`CE of a cycle = (second step ÷ first step) × 100. Cycle 1: ${fmt(c1[1],2)} ÷ ${fmt(c1[0],2)} × 100 = ${q(ice,3)} % <span class="why">first step = charge for a cathode half cell or full cell; discharge (lithiation) for an anode half cell</span>`,
+   after.length?`Average CE after the reference cycle = mean of cycles ${r+1}–${rows.length}: (${after.map(x=>fmt(x,3)).join(' + ')}) ÷ ${after.length} = ${q(avg,4)} %`:null,
+   `Retention = capacity of last cycle ÷ capacity of reference cycle × 100 = ${fmt(capR[capR.length-1],2)} ÷ ${fmt(capR[r-1],2)} × 100 = ${q(ret,3)} %`,
+   after.length?`Projection: if each cycle keeps ${fmt(avg,4)} % of the previous one, after N cycles capacity = (${fmt(avg/100,6)})^${N} × 100 = ${q(proj,2)} %`:null,
+   after.length&&avg<100?`Cycles to 80 % = ln(0.8) ÷ ln(${fmt(avg/100,6)}) = ${q(Math.log(0.8)/Math.log(avg/100),0)} cycles <span class="why">solve (CE)^N = 0.8 for N</span>`:null]);
+  const xm=Math.max(N,100);const mk=c=>{const p=[];for(let i=0;i<=60;i++){const n=xm*i/60;p.push([n,100*Math.pow(c/100,n)])}return p};
+  const ser=[{pts:mk(99),color:'#b3261e',dash:'4 4',w:1.5,label:'99.0 %'},{pts:mk(99.9),color:'#a86a00',dash:'4 4',w:1.5,label:'99.9 %'},{pts:mk(99.99),color:'#2f7d4f',dash:'4 4',w:1.5,label:'99.99 %'}];
+  if(after.length&&avg<=100)ser.push({pts:mk(avg),color:'var(--accent2)',w:3,label:`your average ${fmt(avg,3)} %`});
+  chart('e_proj_chart',{x0:0,x1:xm,y0:0,y1:100,xlabel:'Cycle number',ylabel:'Capacity remaining (%)',aria:'Projected retention for different Coulombic efficiencies',
+    hlines:[{y:80,label:'80 % (common end-of-life)'}],series:ser,xfmt:v=>fmt(v,0)});}
+function drawE(cap,ce,r){const W=640,H=220,pl=46,pr=46,pt=14,pb=30;const n=cap.length;if(n<2){$('e_chart').innerHTML='';return}
+  const x=i=>pl+(W-pl-pr)*(i/(n-1));const cmin=Math.min(...cap)*0.98,cmax=Math.max(...cap)*1.01;const y=v=>pt+(H-pt-pb)*(1-(v-cmin)/(cmax-cmin||1));
+  const emin=Math.min(97,...ce),emax=Math.max(100.2,...ce.slice(1));const ye=v=>pt+(H-pt-pb)*(1-(Math.min(Math.max(v,emin),emax)-emin)/(emax-emin));
+  const pc=cap.map((v,i)=>`${x(i)},${y(v)}`).join(' ');const pe=ce.map((v,i)=>`${x(i)},${ye(v)}`).join(' ');
+  $('e_chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Capacity and Coulombic efficiency per cycle">
+  <line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="var(--line)"/>
+  <line x1="${x(r-1)}" y1="${pt}" x2="${x(r-1)}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="4 4"/>
+  <polyline points="${pc}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+  ${cap.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="var(--accent)"/>`).join('')}
+  <polyline points="${pe}" fill="none" stroke="var(--accent2)" stroke-width="1.6" stroke-dasharray="5 3"/>
+  ${ce.map((v,i)=>`<circle cx="${x(i)}" cy="${ye(v)}" r="2.6" fill="var(--accent2)"/>`).join('')}
+  <text x="${pl-6}" y="${y(cmax)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(cmax,1)}</text>
+  <text x="${pl-6}" y="${y(cmin)}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(cmin,1)}</text>
+  <text x="${W-pr+6}" y="${ye(emax)+4}" font-size="11" fill="var(--accent2)">${fmt(emax,1)}%</text>
+  <text x="${W-pr+6}" y="${ye(emin)}" font-size="11" fill="var(--accent2)">${fmt(emin,1)}%</text>
+  <text x="${pl}" y="${H-8}" font-size="11" fill="var(--muted)">cycle 1</text><text x="${W-pr}" y="${H-8}" text-anchor="end" font-size="11" fill="var(--muted)">cycle ${n}</text>
+  <text x="${(pl+W-pr)/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)"><tspan fill="var(--accent)">● capacity</tspan>   <tspan fill="var(--accent2)">● CE</tspan>   ┆ reference cycle</text></svg>`;}
+
+/* ---- 5 theoretical ---- */
+function calcT(){const f=$('t_f').value,n=num('t_n');const w=[];let M=NaN;
+  try{if(f.trim())M=molar(f)}catch(e){w.push(['bad',String(e)])}
+  const qv=n*F/(3.6*M);
+  $('t_out').innerHTML=res('Molar mass',fmt(M,2)+' g/mol')+res('Theoretical capacity',fmt(qv,1)+' mAh/g',1)+res('Charge per mole',fmt(n*F/3.6,0)+' mAh/mol');
+  if(!(n>0))w.push(['bad','Enter the number of electrons per formula unit.']);
+  if(!w.length)w.push(['ok','Check that the formula is written on the mass basis you intend (lithiated or delithiated).']);
+  msgs('t_msg',w);
+  explain('t_steps',null,[`Molar mass of ${f.trim()||'–'} = sum of atomic masses = ${q(M,3)} g/mol`,
+   `Charge per mole = n × F = ${fmt(n,3)} × 96485.33 C/mol = ${q(n*F,0)} C/mol`,
+   `Convert to mAh: 1 mAh = 3.6 C, so ${fmt(n*F,0)} C/mol ÷ 3.6 = ${q(n*F/3.6,0)} mAh/mol`,
+   `Theoretical capacity = ${fmt(n*F/3.6,0)} mAh/mol ÷ ${fmt(M,3)} g/mol = ${q(qv,1)} mAh/g`]);}
+
+
+/* ---- 6 pouch ---- */
+function pSet(w){const m=byId($(w==='c'?'p_cm':'p_am').value);$(w==='c'?'p_cc':'p_ac').value=m.prac??m.theo??'';$(w==='c'?'p_cv':'p_av').value=m.v;
+  if(w==='a'){const metal=m.prac==null;$('p_af').value=metal?'0':($('p_af').value==='0'?'8.96':$('p_af').value);$('p_ad').value=metal?({LIM:0.534,NAM:0.968,ZN:7.14}[m.id]||$('p_ad').value):($('p_ad').value<2.5?$('p_ad').value:1.6);if(metal)$('p_ax').value=100;else if(num('p_ax')===100)$('p_ax').value=96;}}
+function pouch(o){ // returns breakdown for inputs o
+  const Ac=(o.w/10)*(o.h/10),Aa=((o.w+2*o.oh)/10)*((o.h+2*o.oh)/10);
+  const capC=o.cl*o.cc/1000;const capA=o.np*capC;const al=capA*1000/o.ac;
+  const tc=o.cl/(o.cx/100)/o.cd*10, ta=al/(o.ax/100)/o.ad*10; // µm per side
+  const n=o.n;const Ah=2*n*Ac*capC/1000;const V=o.cv-o.av;const Wh=Ah*V;
+  const mCcoat=2*n*Ac*o.cl/(o.cx/100)/1000, mAcoat=2*n*Aa*al/(o.ax/100)/1000; // g
+  const mAl=n*Ac*o.ct*1e-4*2.70, mCu=(n+1)*Aa*o.at*1e-4*o.af;
+  const nsep=2*n+2;const mSep=nsep*Aa*o.sm/1e4;const mEl=o.e*Ah;
+  const stackT=n*(2*tc+o.ct)+(n+1)*o.at+2*n*ta+nsep*o.st; // µm
+  const PW=(o.w+2*o.oh+2*o.seal)/10,PH=(o.h+2*o.oh+2*o.seal)/10;const mPouch=2*PW*PH*o.pm/1e4;
+  const parts=[['Positive coating',mCcoat],['Negative coating',mAcoat],['Positive foil (Al)',mAl],['Negative foil',mCu],['Separator',mSep],['Electrolyte',mEl],['Pouch foil',mPouch],['Tabs',o.tab]];
+  const stack=mCcoat+mAcoat+mAl+mCu+mSep+mEl;const cell=stack+mPouch+o.tab;
+  const vol=PW*PH*(stackT+2*o.pt)*1e-4/1000; // L
+  return {Ah,V,Wh,parts,stack,cell,whkg:Wh/cell*1000,whkgStack:Wh/stack*1000,whl:Wh/vol,tc,ta,al,capC,stackT,vol}}
+function pin(){const g=id=>num(id);return {cc:g('p_cc'),cv:g('p_cv'),ac:g('p_ac'),av:g('p_av'),np:g('p_np'),cl:g('p_cl'),cx:g('p_cx'),cd:g('p_cd'),ct:g('p_ct'),ax:g('p_ax'),ad:g('p_ad'),at:g('p_at'),af:parseFloat($('p_af').value),w:g('p_w'),h:g('p_h'),oh:g('p_oh'),n:Math.max(1,Math.round(g('p_n'))),st:g('p_st'),sm:g('p_sm'),e:g('p_e'),pm:g('p_pm'),pt:g('p_pt'),seal:g('p_seal'),tab:g('p_tab')}}
+let pX='areal';
+function calcP(){const o=pin();const r=pouch(o);const w=[];
+  $('p_out').innerHTML=res('Cell capacity',fmt(r.Ah,3)+' Ah',1)+res('Energy',fmt(r.Wh,2)+' Wh',1)+res('Cell Wh/kg',fmt(r.whkg,0),1)+res('Cell Wh/L',fmt(r.whl,0),1)+
+   res('Stack Wh/kg (no pouch, tabs)',fmt(r.whkgStack,0))+res('Average cell voltage',fmt(r.V,2)+' V')+res('Cell mass',fmt(r.cell,2)+' g')+res('Positive areal capacity',fmt(r.capC,2)+' mAh/cm²')+
+   res('Negative loading (from N/P)',fmt(r.al,2)+' mg/cm²')+res('Coating thickness per side',`${fmt(r.tc,0)} / ${fmt(r.ta,0)} µm`)+res('Stack thickness',fmt(r.stackT/1000,2)+' mm');
+  if(Object.values(o).some(v=>!isFinite(v)))w.push(['bad','Fill in all fields.']);
+  if(r.V<=0)w.push(['bad','Average cell voltage is zero or negative: the positive voltage must be above the negative one.']);
+  if(o.np<1)w.push(['bad','N/P below 1: risk of metal plating on the negative electrode.']);
+  const cm=byId($('p_cm').value),am=byId($('p_am').value);if(cm.ion!==am.ion)w.push(['bad','Positive and negative are for different battery types.']);
+  if(r.tc>120||r.ta>150)w.push(['warn','Coatings above ~100–120 µm per side are hard to make and wet, and lose rate capability.']);
+  if(o.e<1.2)w.push(['warn','E/C below ~1.2 g/Ah is very lean; most lab pouch cells need 2–3 g/Ah or more.']);
+  if(cm.ion==='Zn')w.push(['warn','Aqueous Zn cells use water-based electrolyte and often thick Zn foil; set E/C, foil and negative density to match your cell.']);
+  if(!w.length)w.push(['ok',`Pouch, tabs and seals are ${fmt((1-r.stack/r.cell)*100,0)} % of cell mass. Always say which level (material, electrode, stack or cell) a Wh/kg refers to.`]);
+  msgs('p_msg',w);
+  const Ac=(o.w/10)*(o.h/10),Aa=((o.w+2*o.oh)/10)*((o.h+2*o.oh)/10);const P=Object.fromEntries(r.parts);
+  explain('pc_steps',null,[`Positive areal capacity = ${fmt(o.cl,2)} mg/cm² × ${fmt(o.cc,1)} mAh/g ÷ 1000 = ${q(r.capC,3)} mAh/cm²`,
+   `Negative loading from N/P = N/P × positive areal capacity × 1000 ÷ negative capacity = ${fmt(o.np,2)} × ${fmt(r.capC,3)} × 1000 ÷ ${fmt(o.ac,1)} = ${q(r.al,3)} mg/cm²`,
+   `Positive electrode area = ${fmt(o.w,1)} mm × ${fmt(o.h,1)} mm ÷ 100 = ${q(Ac,2)} cm²; negative = (${fmt(o.w,1)} + 2×${fmt(o.oh,1)}) × (${fmt(o.h,1)} + 2×${fmt(o.oh,1)}) ÷ 100 = ${q(Aa,2)} cm²`,
+   `Capacity = 2 sides × ${o.n} layers × ${fmt(Ac,2)} cm² × ${fmt(r.capC,3)} mAh/cm² ÷ 1000 = ${q(r.Ah,3)} Ah <span class="why">positive-limited; ÷1000 turns mAh into Ah</span>`,
+   `Average cell voltage = V(positive) − V(negative) = ${fmt(o.cv,2)} − ${fmt(o.av,2)} = ${q(r.V,2)} V; energy = ${fmt(r.Ah,3)} Ah × ${fmt(r.V,2)} V = ${q(r.Wh,2)} Wh`,
+   `Positive coating mass = 2 × ${o.n} × ${fmt(Ac,2)} cm² × ${fmt(o.cl,2)} mg/cm² ÷ (${fmt(o.cx,0)}/100) ÷ 1000 = ${q(P['Positive coating'],2)} g <span class="why">÷ active fraction adds binder and carbon; ÷1000 turns mg into g</span>`,
+   `Al foil = ${o.n} × ${fmt(Ac,2)} cm² × ${fmt(o.ct,1)} µm × 10⁻⁴ cm/µm × 2.70 g/cm³ = ${q(P['Positive foil (Al)'],2)} g; electrolyte = ${fmt(o.e,2)} g/Ah × ${fmt(r.Ah,3)} Ah = ${q(P['Electrolyte'],2)} g`,
+   `Cell mass = coatings + foils + separator + electrolyte + pouch + tabs = ${r.parts.map(p=>fmt(p[1],2)).join(' + ')} = ${q(r.cell,2)} g`,
+   `Specific energy = ${fmt(r.Wh,2)} Wh ÷ ${fmt(r.cell,2)} g × 1000 = ${q(r.whkg,0)} Wh/kg`,
+   `Volume = outer W × outer H × (stack + 2 pouch foils) = ${q(r.vol*1000,2)} cm³; energy density = ${fmt(r.Wh,2)} Wh ÷ ${fmt(r.vol,5)} L = ${q(r.whl,0)} Wh/L`]);
+  const tot=r.cell;$('p_bars').innerHTML=r.parts.map(([k,v],i)=>`<div class="bar"><span class="bk">${k}</span><span class="bt"><i style="width:${(v/tot*100).toFixed(1)}%;background:${['#1f4e5f','#3d7f93','#9aa7ad','#c7ccd0','#e3b04b','#c0612b','#6b5b95','#2f7d4f'][i]}"></i></span><span class="bv">${fmt(v,2)} g · ${fmt(v/tot*100,1)} %</span></div>`).join('');
+  // chart
+  if(r.whkg>0){let pts1=[],pts2=[],x0,x1,xl,pt;
+    if(pX==='areal'){x0=0.5;x1=Math.max(8,r.capC*1.6);for(let i=0;i<=40;i++){const a=x0+(x1-x0)*i/40;const q=pouch({...o,cl:a*1000/o.cc});pts1.push([a,q.whkg]);pts2.push([a,q.whl/4])}xl='Positive areal capacity (mAh/cm²)';pt=r.capC}
+    else{x0=1;x1=Math.max(40,o.n*1.5);for(let i=1;i<=x1;i++){const q=pouch({...o,n:i});pts1.push([i,q.whkg]);pts2.push([i,q.whl/4])}xl='Double-sided positive layers';pt=o.n}
+    const ym=Math.max(...pts1.map(p=>p[1]),...pts2.map(p=>p[1]))*1.1;
+    chart('pc_chart',{x0,x1,y0:0,y1:ym,xlabel:xl,ylabel:'Wh/kg   (Wh/L ÷ 4)',aria:'Energy density versus design',
+      series:[{pts:pts1,color:'var(--accent)',w:2.6,label:'cell Wh/kg'},{pts:pts2,color:'var(--accent2)',dash:'5 4',w:2,label:'cell Wh/L ÷ 4 (same scale)'}],
+      points:[{x:pt,y:r.whkg,label:`${fmt(r.whkg,0)} Wh/kg`}]});}
+  else chart('pc_chart',null);}
+
+/* ---- library ---- */
+const STAT={ok:'<span class="st ok" title="Matches the source">✓ checked</span>',adj:'<span class="st adj" title="Changed to the value the source reports">✓ set to source</span>',un:'<span class="st un" title="No open source checked yet">not checked</span>'};
+let libIon='all',libRole='all';
+function drawLib(){const q=$('lib_q').value.toLowerCase();
+  const rows=MATS.filter(m=>(libIon==='all'||m.ion===libIon)&&(libRole==='all'||m.role===libRole)&&(!q||(m.name+' '+m.note+' '+m.id).toLowerCase().includes(q)));
+  $('lib_body').innerHTML=rows.map(m=>`<tr><td><b>${m.name}</b> <span class="pill">${m.ion} · ${m.role==='cathode'?'pos.':'neg.'}</span><br><span class="pill">${m.formula?`${m.formula}, n = ${m.n}`:'no single formula'}</span><span class="mnote">${m.src}</span></td><td class="hide-m">${m.ion}-ion<br><span class="pill">${m.role==='cathode'?'positive':'negative'}</span></td><td class="n">${m.theo??'–'}</td><td class="n">${m.prac??'–'}</td><td class="n">${fmt(m.v,2)}</td><td class="hide-m">${m.src}<br><span class="note">${m.note||''}</span></td><td>${STAT[m.status]}<br>${m.ref.map(r=>`<a href="#ref${r}">[${r}]</a>`).join(' ')}</td></tr>`).join('')||'<tr><td colspan="7">No match.</td></tr>';}
+function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v)})}
+
+/* ---- wiring ---- */
+function init(){
+  initShapes();
+  fillIon($('l_ion'));fillMats($('l_mat'),'Li','cathode');$('l_mat').value='LFP';lSetCap();
+  $('l_ion').onchange=()=>{fillMats($('l_mat'),$('l_ion').value,null);lSetCap();calcL()};
+  $('l_mat').onchange=()=>{if($('l_basis').value==='custom')$('l_basis').value='prac';lSetCap();calcL()};
+  $('l_basis').onchange=()=>{lSetCap();calcL()};
+  $('l_cap').oninput=()=>{$('l_basis').value='custom';calcL()};
+  ['l_A','l_m','l_f','l_x'].forEach(i=>$(i).addEventListener('input',calcL));
+  // Li options for loading list include anodes too
+  fillMats($('l_mat'),'Li',null,'LFP');
+  $('l_send').onclick=()=>{const L=calcL.last;if(!L)return;$('c_cap').value=+L.disc.toFixed(4);$('c_mass').value=+L.act.toFixed(3);copyShape('l_A','c_area');calcC();location.hash='crate'};
+  $('l_np').onclick=()=>{const L=calcL.last;const m=byId($('l_mat').value);if(!L)return;
+    $('n_ion').value=m.ion;nIon(m.role==='cathode'?m.id:null);$('n_cc').value=L.cap;$('n_cl').value=+L.load.toFixed(3);copyShape('l_A','n_cA');calcN();location.hash='np'};
+  ['c_cap','c_rate','c_mass','c_area'].forEach(i=>$(i).addEventListener('input',calcC));
+  fillIon($('n_ion'));function nIon(keepC){const ion=$('n_ion').value;fillMats($('n_cm'),ion,'cathode',keepC);fillMats($('n_am'),ion,'anode');
+    if(ion==='Li'){if(!keepC)$('n_cm').value='NMC811';$('n_am').value='GR'}nSet('c');nSet('a')}
+  window.nIon=nIon;nIon();
+  $('n_ion').onchange=()=>{nIon();calcN()};$('n_cm').onchange=()=>{nSet('c');calcN()};$('n_am').onchange=()=>{nSet('a');calcN()};
+  ['n_cc','n_cl','n_cA','n_ac','n_al','n_aA'].forEach(i=>$(i).addEventListener('input',calcN));
+  $('e_data').value=SAMPLE;['e_data','e_ref','e_proj'].forEach(i=>$(i).oninput=calcE);$('e_first').onchange=calcE;
+  ['t_f','t_n'].forEach(i=>$(i).oninput=calcT);
+  seg('lib_ion',v=>{libIon=v;drawLib()});seg('lib_role',v=>{libRole=v;drawLib()});$('lib_q').oninput=drawLib;
+  fillIon($('p_ion'));function pIon(){const ion=$('p_ion').value;fillMats($('p_cm'),ion,'cathode');fillMats($('p_am'),ion,'anode');if(ion==='Li'){$('p_cm').value='NMC811';$('p_am').value='GR'}pSet('c');pSet('a')}
+  pIon();$('p_ion').onchange=()=>{pIon();calcP()};$('p_cm').onchange=()=>{pSet('c');calcP()};$('p_am').onchange=()=>{pSet('a');calcP()};
+  document.querySelectorAll('#pouch input, #p_af').forEach(e=>e.addEventListener('input',calcP));
+  seg('p_x',v=>{pX=v;calcP()});ro.observe($('pc_chart'));
+  calcL();calcC();calcN();calcE();calcT();calcP();drawLib();
+}
+init();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').then(r=>{navigator.serviceWorker.ready.then(()=>{$('offline').hidden=false})}).catch(()=>{})}catch(e){}}
+</script>
+</body>
+</html>
