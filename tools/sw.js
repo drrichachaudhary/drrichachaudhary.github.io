@@ -1,5 +1,5 @@
 // Battery Bench Tools: offline cache
-const CACHE='bench-tools-v9';
+const CACHE='bench-tools-v10';
 const FILES=['./','index.html','deposition.html','epd-calculator/','epd-calculator/index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','og.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

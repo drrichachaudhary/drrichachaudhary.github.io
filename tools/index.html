@@ -447,7 +447,7 @@ function setArea(id,a){const t=$(id).closest('.shape');t.querySelector('.shk').v
 
 
 /* ---- "how this was calculated" boxes ---- */
-function explain(id,title,rows){const el=$(id);if(!el)return;const was=el.querySelector('details');const open=was?was.open:true;
+function explain(id,title,rows){const el=$(id);if(!el)return;const was=el.querySelector('details');const open=was?was.open:false;
   el.innerHTML=`<details class="steps"${open?' open':''}><summary>${title||'How this was calculated, with your numbers'}</summary><ol>${rows.filter(Boolean).map(r=>`<li>${r}</li>`).join('')}</ol></details>`}
 const q=(x,d)=>`<b>${fmt(x,d)}</b>`;
 function shapeTxt(id,name){const sh=$(id).closest('.shape');if(!sh)return `${name} = ${q(num(id),3)} cm²`;const k=sh.querySelector('.shk').value,A=num(id);
