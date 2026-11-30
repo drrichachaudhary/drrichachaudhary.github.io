@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Battery Bench Tools | Richa Chaudhary</title>
 <meta name="description" content="Free bench calculators for battery researchers: mass loading and areal capacity, C-rate current, N/P ratio, Coulombic efficiency and retention, theoretical capacity. Materials library for Li-, Na-, K-, Mg-, Ca-, Zn- and Al-based batteries. Works offline.">
+<link rel="canonical" href="https://richachaudhary.com/tools/">
+<meta property="og:title" content="Battery Bench Tools: free calculators for battery researchers">
+<meta property="og:description" content="Mass loading, C-rate, N/P ratio, Coulombic efficiency, theoretical capacity and pouch cells for Li, Na, K, Mg, Ca, Zn and Al, each with a worked explanation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://richachaudhary.com/tools/">
+<meta property="og:image" content="https://richachaudhary.com/tools/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5b3a8c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -53,7 +62,7 @@ summary{cursor:pointer;font-weight:600;font-size:.93rem}
 .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);padding:8px 10px;border-radius:8px;overflow-x:auto;white-space:pre}
 .learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.88rem}
 .learn a,.learn span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
-.learn span{color:var(--muted)}
+.learn span{color:var(--muted)}.learn:has(span):not(:has(a))::before{content:'Related lectures (videos in production):';align-self:center;font-size:.85rem;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.78rem;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
@@ -85,6 +94,7 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 50px;color:var(--muted);font
   <h1>Battery Bench Tools</h1>
   <p class="lead">Quick, checked calculations for the battery lab: mass loading, C-rate, N/P ratio, Coulombic efficiency and theoretical capacity. Each tool has a worked example and a link to the matching lecture. Works for monovalent and multivalent chemistries. Includes a materials library for Li, Na, K, Mg, Ca, Zn and Al batteries. Free, and works offline once you have opened it.<span class="badge" id="offline" hidden>Available offline</span></p>
 </header>
+<div style="max-width:980px;margin:0 auto;padding:0 18px"><p class="note" role="note" style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0 0"><b style="color:var(--accent)">Beta, v1.5.</b> Colleagues are checking the numbers. If any result disagrees with your own measurement or a published value, please email <a href="mailto:richac@chalmers.se?subject=Battery%20Bench%20Tools%20feedback">richac@chalmers.se</a> with the inputs you used.</p></div>
 <nav class="toc"><div>
   <a href="#loading">Mass loading</a><a href="#crate">C-rate</a><a href="#np">N/P ratio</a><a href="#ce">CE &amp; retention</a><a href="#theo">Theoretical capacity</a><a href="#pouch">Pouch cell</a><a href="#library">Materials library</a><a href="deposition.html">Deposition calculator →</a><a href="epd-calculator/index.html">EPD calculator →</a><a href="#references">References</a><a href="#author">Author's papers</a><a href="#about">About</a>
 </div></nav>
@@ -119,7 +129,7 @@ electrode cap. (mAh)  = active mass × specific capacity / 1000</div>
     <p><b>Example (the default values):</b> LFP disc, 12 mm, 18.5 mg with foil, bare Al foil disc 4.6 mg, 90 wt% active. Area = 1.131 cm². Coating = 13.9 mg, active = 12.51 mg, loading = 11.06 mg/cm². At 160 mAh/g: 1.77 mAh/cm², and 2.00 mAh for the disc.</p>
     <p class="note">Weigh several bare foil discs and use the average; foil thickness varies. Report loading as <i>active</i> mg/cm², and say so. A loading of 1–2 mg/cm² makes rate and cycling look far better than in a real cell (real cells: about 3–4 mAh/cm²).</p>
   </details>
-  <div class="learn"><span>Lecture 11 · Mass loading and areal capacity (coming soon)</span><span>Lecture 4 · Practical vs theoretical capacity (coming soon)</span></div>
+  <div class="learn"><span>Lecture 11 · Mass loading and areal capacity</span><span>Lecture 4 · Practical vs theoretical capacity</span></div>
 </section>
 
 <!-- 2 C-rate -->
@@ -143,7 +153,7 @@ I / area      = I / area          (mA/cm²)</div>
     <p><b>Example:</b> 2.00 mAh disc at C/10 → 0.200 mA (200 µA). With 12.51 mg active: 16.0 mA/g. With 1.131 cm²: 0.177 mA/cm².</p>
     <p class="note">Always state which capacity defines 1C: theoretical, nominal or measured. "1C = 170 mA/g" for LFP and "1C = 1 h measured" are different currents. Reviewers check this.</p>
   </details>
-  <div class="learn"><span>Lecture 10 · C-rate (coming soon)</span><span>Lecture 2 · Charge, Faraday's law and mAh (coming soon)</span></div>
+  <div class="learn"><span>Lecture 10 · C-rate</span><span>Lecture 2 · Charge, Faraday's law and mAh</span></div>
 </section>
 
 <!-- 3 N/P -->
@@ -172,7 +182,7 @@ N/P (whole discs)    = anode disc cap.  / cathode disc cap.</div>
     <p><b>Example:</b> NMC811 at 200 mAh/g × 15 mg/cm² = 3.00 mAh/cm². Graphite at 350 mAh/g × 9.5 mg/cm² = 3.33 mAh/cm². N/P = 1.11 (areal). With a 15 mm anode against a 14 mm cathode, the whole-electrode ratio is 1.27, but the areal value is the one that matters where the electrodes face each other.</p>
     <p class="note">Use reversible capacities measured in half cells at the same voltage window you will use in the full cell. First-cycle losses shift the real balance after formation. For metal anodes (Li, Na, Zn) the tool shows how much excess metal you have instead of N/P.</p>
   </details>
-  <div class="learn"><span>Lecture 15 · Half cells, full cells and N/P (coming soon)</span></div>
+  <div class="learn"><span>Lecture 15 · Half cells, full cells and N/P</span></div>
 </section>
 
 <!-- 4 CE -->
@@ -199,7 +209,7 @@ projection       ≈ (average CE after reference) ^ N     (rough upper bound on 
     <p><b>Example (the default data):</b> an NMC half cell, charge first. Cycle 1: 228.0 in, 200.6 out → ICE 88.0%. Retention is measured from cycle 3, after formation.</p>
     <p class="note">The projection assumes every lost percent of CE is lost capacity. That holds roughly for full cells with limited lithium. In half cells, the metal counter electrode supplies extra ions and hides the loss, so 99.9% CE in a half cell does not mean 1000 cycles in a full cell. Report CE to two decimals and say how many cells you averaged.</p>
   </details>
-  <div class="learn"><span>Lecture 14 · Coulombic efficiency and retention (coming soon)</span></div>
+  <div class="learn"><span>Lecture 14 · Coulombic efficiency and retention</span></div>
 </section>
 
 <!-- 5 Theoretical -->
@@ -220,7 +230,7 @@ projection       ≈ (average CE after reference) ^ N     (rough upper bound on 
     <p><b>Example:</b> LiFePO₄, M = 157.76 g/mol, n = 1 → 170 mAh/g. Multivalent: Mo₆S₈ takes 2 Mg²⁺, so x = 2, z = 2, n = 4 → 129 mAh/g. Graphite: write C6 with n = 1 → 372 mAh/g per gram of carbon. Silicon to Li₁₅Si₄: Si with n = 3.75 → 3579 mAh/g.</p>
     <p class="note">Choose the mass basis on purpose: lithiated (LiFePO₄) or delithiated (FePO₄) mass gives different numbers. Say which one you used.</p>
   </details>
-  <div class="learn"><span>Lecture 2 · Charge, Faraday's law and mAh (coming soon)</span><span>Lecture 3 · Theoretical specific capacity (coming soon)</span></div>
+  <div class="learn"><span>Lecture 2 · Charge, Faraday's law and mAh</span><span>Lecture 3 · Theoretical specific capacity</span></div>
 </section>
 
 <!-- 6 Pouch -->
@@ -282,7 +292,7 @@ Wh/L        = energy / [(W+2·overhang+2·seal) × (H+2·overhang+2·seal) × (s
     <p><b>Example (the default values):</b> NMC811 at 200 mAh/g and 18 mg/cm² gives 3.6 mAh/cm². With graphite at N/P 1.1 and ten 60 × 80 mm layers, the cell holds about 3.5 Ah at 3.68 V, about 12.7 Wh. It weighs about 45 g, which is about 280 Wh/kg. With one layer and the same package, the same electrodes give about 155 Wh/kg: the package and tabs no longer have many layers to share them. This is why single-layer lab pouches cannot show "cell-level" energy density.</p>
     <p class="note">Numbers are estimates for design and teaching. Real cells also lose capacity in formation, need extra electrolyte for wetting, and have heavier tabs and wider seals. Report which masses you included whenever you quote Wh/kg.</p>
   </details>
-  <div class="learn"><span>Lecture 20 · Energy: mAh to Wh and Wh/kg (coming soon)</span><span>Lecture 21 · Energy at every level (coming soon)</span><span>Lecture 22 · Volumetric energy (coming soon)</span></div>
+  <div class="learn"><span>Lecture 20 · Energy: mAh to Wh and Wh/kg</span><span>Lecture 21 · Energy at every level</span><span>Lecture 22 · Volumetric energy</span></div>
 </section>
 
 <!-- Library -->
@@ -299,7 +309,7 @@ Wh/L        = energy / [(W+2·overhang+2·seal) × (H+2·overhang+2·seal) × (s
     <tbody id="lib_body"></tbody>
   </table></div>
   <p class="note"><b>How to read this.</b> <i>Theoretical</i> values are not copied from papers: they are calculated here with Faraday's law, Q = nF / (3.6 M), from the formula and the number of electrons n shown under each name. You can check any of them with tool 5. <i>Typical</i> capacities and voltages were checked one by one against the open sources listed under References (checked 30 November 2026). The <b>Check</b> column says what happened: <span class="st ok">✓ checked</span> the value matches the source; <span class="st adj">✓ set to source</span> the value was changed to what the source reports; <span class="st un">not checked</span> no open source with that number was found yet, so treat it as an indicative value. Capacities depend on voltage window, rate, particle size and temperature: always use your own measured value in a paper. Zn-ion cathode mechanisms (Zn²⁺ vs H⁺ insertion, dissolution and deposition) are still debated.</p>
-  <div class="learn"><span>Lecture 27 · Cathode materials compared (coming soon)</span><span>Lecture 28 · Anode materials compared (coming soon)</span><span>Lecture 29 · Beyond Li-ion (coming soon)</span></div>
+  <div class="learn"><span>Lecture 27 · Cathode materials compared</span><span>Lecture 28 · Anode materials compared</span><span>Lecture 29 · Beyond Li-ion</span></div>
 </section>
 
 <section class="tool" id="author">
@@ -332,9 +342,9 @@ Wh/L        = energy / [(W+2·overhang+2·seal) × (H+2·overhang+2·seal) × (s
 
 <section class="tool" id="about">
   <h2>About these tools</h2>
-  <p>Made by <a href="/">Dr Richa Chaudhary</a> to go with the lecture series <i>Battery Science for Researchers</i> (videos coming soon on YouTube). Lecture notes and slides: <a href="https://doi.org/10.5281/zenodo.24642878" target="_blank" rel="noopener">doi:10.5281/zenodo.24642878</a>.</p>
+  <p>Made by <a href="/">Dr Richa Chaudhary</a> to go with the lecture series <i>Battery Science for Researchers</i> (videos in production; links appear here as each lecture is published). Lecture notes and slides: <a href="https://doi.org/10.5281/zenodo.24642878" target="_blank" rel="noopener">doi:10.5281/zenodo.24642878</a>.</p>
   <p class="note">Nothing you type leaves your device: all calculations run in your browser. Visits are counted anonymously with Cloudflare Web Analytics (no cookies, no personal data). To use the tools offline, open this page once while online; on a phone, choose "Add to Home Screen". These tools are for research and teaching. Check numbers against your own measurements, and follow your lab's safety rules. Found an error or want a tool added? Email <a href="mailto:richac@chalmers.se">richac@chalmers.se</a>.</p>
-  <p class="note">Version 1.0 · 30 November 2026</p>
+  <p class="note">Version 1.5 (beta) · 30 November 2026</p>
 </section>
 </main>
 <footer>© 2026 Richa Chaudhary · Text and data CC BY 4.0</footer>
