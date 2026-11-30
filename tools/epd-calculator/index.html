@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPD Calculator: Electrophoretic Deposition Rate, Thickness &amp; Zeta Potential</title>
+<meta name="description" content="Free electrophoretic deposition (EPD) calculator: deposit mass, loading and thickness versus time at constant voltage or constant current. Zeta potential to mobility (Henry/Ohshima), aqueous and organic solvents, working and counter electrode area, current density, depletion, deposit resistance, sedimentation and heating checks, calibration from one measurement. Works offline.">
+<meta name="keywords" content="EPD calculator, electrophoretic deposition calculator, Hamaker equation, zeta potential, electrophoretic mobility, deposition yield, EPD kinetics, constant voltage EPD, constant current EPD, carbon fibre EPD">
+<link rel="canonical" href="https://richachaudhary.com/tools/epd-calculator/">
+<meta property="og:title" content="EPD Calculator — Electrophoretic Deposition">
+<meta property="og:description" content="Deposit mass, thickness and time for electrophoretic deposition, from zeta potential, field or current, with depletion and deposit resistance.">
+<meta name="theme-color" content="#1f4e5f">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EPD Calculator — Electrophoretic Deposition","url":"https://richachaudhary.com/tools/epd-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"Richa Chaudhary","url":"https://richachaudhary.com"},"description":"Electrophoretic deposition calculator: deposit mass, loading and thickness versus time at constant voltage or current, zeta potential to mobility, depletion, deposit resistance, calibration."}</script>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1c2326;--muted:#5b6770;--line:#e3e0d8;--accent:#1f4e5f;--accent2:#c0612b;--ok:#2f7d4f;--warn:#a86a00;--bad:#b3261e;--soft:#eef3f4}
+@media (prefers-color-scheme:dark){:root{--bg:#121617;--card:#1a2022;--ink:#e8ecec;--muted:#9aa7ad;--line:#2c3437;--accent:#7fb8c9;--accent2:#e39463;--ok:#6cc391;--warn:#e0b04d;--bad:#ef7b72;--soft:#1f2a2d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header.top{padding:28px 18px 8px;max-width:980px;margin:0 auto}
+.crumb{font-size:.85rem;color:var(--muted)}
+h1{font-family:Georgia,"Lora",serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.4rem);margin:.2em 0 .15em;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:720px;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc div{max-width:980px;margin:0 auto;padding:8px 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:.88rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+nav.toc a:hover{border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:10px 14px 60px}
+section.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:18px 0;scroll-margin-top:60px}
+section.tool h2{font-family:Georgia,"Lora",serif;font-weight:600;font-size:1.35rem;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.93rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;min-height:150px}
+.unit{position:relative}.unit input{padding-right:64px}
+.unit span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.8rem;color:var(--muted);pointer-events:none}
+.out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.res{background:var(--soft);border-radius:10px;padding:10px 12px}
+.res .k{font-size:.78rem;color:var(--muted)}
+.res .v{font-size:clamp(1.02rem,3.6vw,1.25rem);overflow-wrap:anywhere;font-weight:650;font-variant-numeric:tabular-nums}
+.res.main{border-left:4px solid var(--accent2)}
+.msgs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.msg{font-size:.9rem;padding:8px 11px;border-radius:9px;border:1px solid var(--line)}
+.msg.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
+.msg.warn{border-color:color-mix(in srgb,var(--warn) 50%,transparent);color:var(--warn)}
+.msg.bad{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button{font:inherit;font-size:.9rem;padding:8px 13px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:.93rem}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);padding:8px 10px;border-radius:8px;overflow-x:auto;white-space:pre}
+.learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.88rem}
+.learn a,.learn span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
+.learn span{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--ink);padding:7px 12px}
+.seg button.on{background:var(--accent);color:#fff}
+svg.chart{width:100%;height:auto;margin-top:10px}
+footer{max-width:980px;margin:0 auto;padding:0 14px 50px;color:var(--muted);font-size:.85rem}
+.note{font-size:.85rem;color:var(--muted)}
+@media (max-width:640px){.hide-m{display:none}.mnote{display:block!important}th,td{padding:7px 5px}table{font-size:.82rem}td:first-child{max-width:50vw}.pill{word-break:break-all}}
+.mnote{display:none;font-size:.8rem;color:var(--muted);margin-top:3px}
+.fig{margin-top:12px}.fig svg{width:100%;height:auto;display:block}.figcap{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.refs{padding-left:1.4em;font-size:.9rem}.refs li{margin:.35em 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted);margin-top:4px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.st{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;white-space:nowrap;border:1px solid}.st.ok{color:var(--ok)}.st.adj{color:var(--accent)}.st.un{color:var(--warn)}
+.bars{margin-top:12px;display:flex;flex-direction:column;gap:5px}.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.85rem}.bt{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.bt i{display:block;height:100%}.bv{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;font-size:.78rem}}
+.hide{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}input.ro{background:var(--soft);color:var(--muted)}
+.steps{margin-top:12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:8px 12px;background:var(--bg)}.steps summary{color:var(--accent)}.steps ol{margin:8px 0 2px;padding-left:1.3em;font-size:.92rem;line-height:1.6}.steps li{margin:.35em 0}.steps .why{display:block;color:var(--muted);font-size:.82rem}
+.badge{font-size:.75rem;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);border-radius:999px;padding:2px 8px;margin-left:6px}
+
+.seg2{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.seg2 label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.9rem;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--bg)}
+.seg2 input{width:auto;margin:0;accent-color:var(--accent)}
+.seg2 label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.hide{display:none!important}
+h3.grp{font-size:.95rem;margin:16px 0 6px;color:var(--accent)}
+.calib{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.calib h3{margin:0 0 6px;font-size:1rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="/">richachaudhary.com</a> / <a href="../index.html">tools</a> / epd-calculator</div>
+  <h1>EPD Calculator</h1>
+  <p class="lead">Electrophoretic deposition, step by step: from the solvent, the particles and their zeta potential to field or current, then deposit mass, loading and thickness over time. Runs at constant voltage or constant current. Accounts for the suspension running out of particles and the growing deposit, checks for settling, heating and gas evolution, and can be calibrated with one weighed deposit.<span class="badge" id="offline" hidden>Available offline</span></p>
+</header>
+<nav class="toc"><div>
+  <a href="../index.html">← All tools</a><a href="../deposition.html">Faraday deposition</a><a href="#calc">Calculator</a><a href="#method">Equations</a><a href="#references">References</a><a href="#author">Author's papers</a>
+</div></nav>
+<main>
+<section class="tool" id="calc">
+  <h2>Electrophoretic deposition</h2>
+  <p class="sub">Change any value; results and graphs update immediately. Grey defaults describe an LFP suspension in ethanol. Replace them with your own.</p>
+
+  <h3 class="grp">1 · What do you want to find?</h3>
+  <div class="seg2" id="solve">
+    <label><input type="radio" name="solve" value="after" checked>Deposit after a given time</label>
+    <label><input type="radio" name="solve" value="time">Time to reach a target</label>
+    <label><input type="radio" name="solve" value="drive">Voltage or current for a target in a given time</label>
+  </div>
+
+  <h3 class="grp">2 · Solvent</h3>
+  <div class="grid">
+    <div><label>Solvent</label><select id="sv"></select></div>
+    <div><label>Relative permittivity εr</label><input id="er" type="number" step="any"></div>
+    <div><label>Viscosity</label><div class="unit"><input id="eta" type="number" step="any"><span>mPa·s</span></div></div>
+    <div><label>Density</label><div class="unit"><input id="rl" type="number" step="any"><span>g/cm³</span></div></div>
+    <div><label>Heat capacity</label><div class="unit"><input id="cp" type="number" step="any"><span>J/(g·K)</span></div></div>
+    <div><label>Suspension conductivity (measured)</label><div class="unit"><input id="sig" type="number" step="any"><span>µS/cm</span></div></div>
+    <div><label>Ionic strength (for double layer)</label><div class="unit"><input id="ion" type="number" step="any"><span>mM</span></div></div>
+  </div>
+
+  <h3 class="grp">3 · Particles</h3>
+  <div class="grid">
+    <div><label>Material</label><select id="pm"></select></div>
+    <div><label>Particle density</label><div class="unit"><input id="rp" type="number" step="any"><span>g/cm³</span></div></div>
+    <div><label>Particle size (d50)</label><div class="unit"><input id="dp" type="number" step="any" value="0.5"><span>µm</span></div></div>
+    <div><label>Solids loading</label><div class="unit"><input id="C" type="number" step="any" value="5"><span>g/L</span></div></div>
+    <div><label>Suspension volume</label><div class="unit"><input id="Vs" type="number" step="any" value="50"><span>mL</span></div></div>
+  </div>
+  <div class="seg2" id="mobmode" style="margin-top:10px">
+    <label><input type="radio" name="mob" value="zeta" checked>From zeta potential</label>
+    <label><input type="radio" name="mob" value="mu">Measured mobility</label>
+  </div>
+  <div class="grid">
+    <div class="m-zeta"><label>Zeta potential (with sign)</label><div class="unit"><input id="zeta" type="number" step="any" value="-40"><span>mV</span></div></div>
+    <div class="m-zeta"><label>Model</label><select id="model"><option value="henry">Henry (Ohshima), uses size and ionic strength</option><option value="smol">Smoluchowski (thin double layer, κa ≫ 1)</option><option value="huckel">Hückel (thick double layer, κa ≪ 1)</option></select></div>
+    <div class="m-mu hide"><label>Electrophoretic mobility (with sign)</label><div class="unit"><input id="mu" type="number" step="any" value="-1"><span>µm·cm/(V·s)</span></div></div>
+    <div><label>Sticking / efficiency factor f</label><input id="f" type="number" step="any" value="1"></div>
+  </div>
+
+  <h3 class="grp">4 · Electrodes</h3>
+  <div class="seg2" id="geo">
+    <label><input type="radio" name="geo" value="flat" checked>Flat working electrode</label>
+    <label><input type="radio" name="geo" value="fibre">Fibre tow</label>
+  </div>
+  <div class="grid">
+    <div class="shape g-flat"><label>Working electrode (area to be coated)</label><select class="shk" aria-label="Working electrode (area to be coated): shape"><option value="coin">Coin cell (diameter)</option><option value="pouch">Pouch / rectangle (W × L)</option><option value="area" selected>Enter area directly</option></select><div class="unit s-coin" style="margin-top:6px"><input class="sd" type="number" step="any" value="20" aria-label="diameter"><span>mm Ø</span></div><div class="s-pouch two" style="margin-top:6px"><div class="unit"><input class="sw" type="number" step="any" value="20" aria-label="width"><span>mm W</span></div><div class="unit"><input class="sl" type="number" step="any" value="20" aria-label="length"><span>mm L</span></div></div><div class="unit" style="margin-top:6px"><input id="Aw" type="number" step="any" value="4" inputmode="decimal" aria-label="area"><span>cm²</span></div></div>
+    <div class="g-fibre hide"><label>Fibre diameter</label><div class="unit"><input id="fd" type="number" step="any" value="5.2"><span>µm</span></div></div>
+    <div class="g-fibre hide"><label>Immersed length</label><div class="unit"><input id="fl" type="number" step="any" value="5"><span>cm</span></div></div>
+    <div class="g-fibre hide"><label>Number of fibres</label><input id="fn" type="number" step="1" value="1000"></div>
+    <div class="g-fibre hide"><label>Projected tow area (for field)</label><div class="unit"><input id="Ap" type="number" step="any" value="2.5"><span>cm²</span></div></div>
+    <div class="shape "><label>Counter electrode (area facing the working electrode)</label><select class="shk" aria-label="Counter electrode (area facing the working electrode): shape"><option value="coin">Coin cell (diameter)</option><option value="pouch">Pouch / rectangle (W × L)</option><option value="area" selected>Enter area directly</option></select><div class="unit s-coin" style="margin-top:6px"><input class="sd" type="number" step="any" value="20" aria-label="diameter"><span>mm Ø</span></div><div class="s-pouch two" style="margin-top:6px"><div class="unit"><input class="sw" type="number" step="any" value="20" aria-label="width"><span>mm W</span></div><div class="unit"><input class="sl" type="number" step="any" value="20" aria-label="length"><span>mm L</span></div></div><div class="unit" style="margin-top:6px"><input id="Ac" type="number" step="any" value="4" inputmode="decimal" aria-label="area"><span>cm²</span></div></div>
+    <div><label>Electrode gap</label><div class="unit"><input id="gap" type="number" step="any" value="1"><span>cm</span></div></div>
+  </div>
+
+  <details open style="margin-top:12px"><summary>Electrode materials and substrate conductivity</summary>
+  <p class="note" style="margin:6px 0 8px">The substrate matters in two ways: its resistance takes part of the voltage and makes the field uneven along the electrode, and its electrochemistry (oxide growth, dissolution, gas) changes what reaches the suspension. Enter sheet resistance if you have measured it (four-point probe); otherwise it is estimated from material, thickness, width and the distance from the electrical contact.</p>
+  <div class="grid">
+    <div><label>Working electrode material</label><select id="we_m"></select></div>
+    <div><label>Working electrode form</label><select id="we_f"></select></div>
+    <div class="we-flat"><label>Thickness</label><div class="unit"><input id="we_t" type="number" step="any" value="20"><span>µm</span></div></div>
+    <div class="we-flat"><label>Width (across current path)</label><div class="unit"><input id="we_w" type="number" step="any" value="2"><span>cm</span></div></div>
+    <div class="we-flat"><label>Distance from contact to far edge</label><div class="unit"><input id="we_L" type="number" step="any" value="2"><span>cm</span></div></div>
+    <div class="we-flat"><label>Sheet resistance (optional, measured)</label><div class="unit"><input id="we_rs" type="number" step="any" placeholder="from material"><span>Ω/□</span></div></div>
+    <div class="we-flat"><label>True area ÷ projected area</label><input id="we_rf" type="number" step="any" value="1"><span class="note">1 for smooth foil; higher for mesh, foam, paper. Measure if you can.</span></div>
+    <div><label>Counter electrode material</label><select id="ce_m"></select></div>
+    <div><label>Counter electrode form</label><select id="ce_f"></select></div>
+    <div><label>Counter thickness</label><div class="unit"><input id="ce_t" type="number" step="any" value="100"><span>µm</span></div></div>
+    <div><label>Counter width</label><div class="unit"><input id="ce_w" type="number" step="any" value="2"><span>cm</span></div></div>
+    <div><label>Counter: contact to far edge</label><div class="unit"><input id="ce_L" type="number" step="any" value="2"><span>cm</span></div></div>
+    <div><label>Counter sheet resistance (optional)</label><div class="unit"><input id="ce_rs" type="number" step="any" placeholder="from material"><span>Ω/□</span></div></div>
+  </div></details>
+
+  <h3 class="grp">5 · Power supply</h3>
+  <div class="seg2" id="drv">
+    <label><input type="radio" name="drv" value="V" checked>Constant voltage</label>
+    <label><input type="radio" name="drv" value="I">Constant current</label>
+  </div>
+  <div class="grid">
+    <div class="d-V"><label>Voltage</label><div class="unit"><input id="U" type="number" step="any" value="30"><span>V</span></div></div>
+    <div class="d-I hide"><label>Current</label><div class="unit"><input id="I" type="number" step="any" value="0.5"><span>mA</span></div></div>
+    <div class="t-in"><label>Time</label><div class="unit"><input id="t" type="number" step="any" value="5"><span>min</span></div></div>
+    <div class="tg-in"><label>Target</label><div class="row" style="margin:0;flex-wrap:nowrap"><input id="tg" type="number" step="any" value="3"><select id="tgu" style="max-width:9em"><option value="load">mg/cm²</option><option value="thick">µm</option></select></div></div>
+  </div>
+
+  <h3 class="grp">6 · Deposit</h3>
+  <div class="grid">
+    <div><label>Packing density of deposit</label><div class="unit"><input id="pk" type="number" step="any" value="50"><span>%</span></div></div>
+    <div><label>Deposit conductivity ÷ suspension conductivity</label><input id="sd" type="number" step="any" value="1"><span class="note">1 = deposit adds no resistance (Hamaker). Below 1 = field falls as it grows.</span></div>
+  </div>
+
+  <div class="out" id="out"></div>
+  <div class="msgs" id="msg"></div>
+  <div id="steps"></div>
+  <div class="fig" id="ch_m"></div>
+  <div class="fig" id="ch_e"></div>
+
+  <div class="calib">
+    <h3>Calibrate with one measurement</h3>
+    <p class="note" style="margin-top:0">Weigh one deposit made with the settings above. The calculator finds the sticking factor f that reproduces it (with depletion and deposit resistance included) and can use it for every later prediction.</p>
+    <div class="grid">
+      <div><label>Measured deposit mass</label><div class="unit"><input id="mm" type="number" step="any" placeholder="e.g. 8"><span>mg</span></div></div>
+      <div><label>after time</label><div class="unit"><input id="mt" type="number" step="any" placeholder="e.g. 5"><span>min</span></div></div>
+    </div>
+    <div class="out" id="cal"></div>
+    <div class="row"><button id="use" class="ghost">Use this f</button></div>
+  </div>
+</section>
+
+<section class="tool" id="method">
+  <h2>Equations used</h2>
+  <div class="formula">Debye length      κ⁻¹ = √( εr ε₀ k T / (2 N_A e² I) )          I in mol/m³, T = 298 K
+mobility (Henry)  μ = (2 εr ε₀ ζ / 3η) · f(κa),  f(κa) = 1 + 1 / {2 [1 + 2.5 / (κa (1 + 2e^(−κa)))]³}   [Ohshima]
+                  Smoluchowski: f = 1.5 (κa ≫ 1)      Hückel: f = 1 (κa ≪ 1)
+field             constant voltage: E = U / [ (d − h) + h · σ/σ_dep ]
+                  constant current: E = j / σ,  j = I / A_field
+deposition rate   dm/dt = f · μ · E · A_w · C(t)        Hamaker
+depletion         C(t) = (m₀ − m) / V_susp              Sarkar–Nicholson mass balance
+thickness         flat: h = m / (ρ_p · packing · A_w);  fibre: cylindrical shell on each fibre
+electrodes       R = R_sheet·L/w  or  ρ·L/(w·t);  fibre tow: ρ·L/(N·π·r²);  average drop ΔV = I·(R_w + R_c)/2
+current (const V) I = σ · E · A_field,  E = U / [d_eff + σ·A_field·(R_w + R_c)/2]
+voltage (const I) U = j · [ (d − h)/σ + h/σ_dep ]
+heating           ΔT ≤ ∫U·I dt / (V_susp · ρ_l · c_p)    (no heat loss: upper bound)
+settling          v_sed = (ρ_p − ρ_l) g d² / (18 η)   vs   v_EP = μ E</div>
+  <p class="note">Assumptions: parallel electrodes, a uniform field across the gap, a well-mixed suspension, and constant conductivity. Real deposits often grow more slowly than Hamaker's line because the field across the suspension falls, ions are depleted near the electrode, and not every particle sticks <a href="#ref3">[3]</a><a href="#ref4">[4]</a><a href="#ref5">[5]</a>. The calibration step folds all of this into one measured factor. For fibre tows the field at inner fibres is screened, so the outer fibres coat first. The model spreads the deposit evenly as an estimate. Ohshima's expression approximates Henry's function to within about 1 % for low zeta potential <a href="#ref6">[6]</a>; at high |ζ| (above roughly 50 mV) relaxation effects make it less accurate.</p>
+  <p class="note"><b>Electrode polarity:</b> negatively charged particles (ζ &lt; 0) move to the positive electrode (anodic EPD); positive particles move to the negative electrode (cathodic EPD).</p>
+</section>
+
+<section class="tool" id="author">
+  <h2>Related work by the author</h2>
+  <p class="sub">Papers by Richa Chaudhary on electrodes made on carbon fibres for structural batteries, where deposition on fibre tows matters.</p>
+  <ol class="refs"><li>R. Chaudhary, J. Xu, Z. Xia, L. E. Asp. Unveiling the multifunctional carbon fiber structural battery. <i>Advanced Materials</i> 36 (2024). <a href="https://doi.org/10.1002/adma.202409725" target="_blank" rel="noopener">doi:10.1002/adma.202409725</a></li><li>R. Chaudhary, N. A. A. Sutrisnoh, K. K. Chan, M. Srinivasan, L. E. Asp. High-energy cathode in carbon fibre structural battery. <i>Composites Part B: Engineering</i> 304 (2025) 112629. <a href="https://doi.org/10.1016/j.compositesb.2025.112629" target="_blank" rel="noopener">doi:10.1016/j.compositesb.2025.112629</a></li><li>H. Chen, R. Chaudhary, J. Xu, Z. Xia, L. E. Asp. Binder effects on the multifunctional performance of structural battery positive electrodes. <i>Advanced Composites and Hybrid Materials</i> 9 (2026). <a href="https://doi.org/10.1007/s42114-026-02195-7" target="_blank" rel="noopener">doi:10.1007/s42114-026-02195-7</a></li><li>L. E. Asp, R. Chaudhary. All-carbon fibre structural battery composites. <i>Journal of Intelligent Material Systems and Structures</i> 36 (2025) 1243–1246. <a href="https://doi.org/10.1177/1045389x251320443" target="_blank" rel="noopener">doi:10.1177/1045389x251320443</a></li><li>R. Chaudhary, J. Xu, V. Chaudhary, L. E. Asp. Structural batteries from concept to deployment. <i>Joule</i> 10 (2026) 102572. <a href="https://doi.org/10.1016/j.joule.2026.102572" target="_blank" rel="noopener">doi:10.1016/j.joule.2026.102572</a></li></ol>
+</section>
+
+<section class="tool" id="references">
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">H. C. Hamaker. Formation of a deposit by electrophoresis. <i>Transactions of the Faraday Society</i> 36 (1940) 279–287.</li>
+    <li id="ref2">P. Sarkar, P. S. Nicholson. Electrophoretic deposition (EPD): mechanisms, kinetics, and application to ceramics. <i>Journal of the American Ceramic Society</i> 79 (1996) 1987–2002. <a href="https://doi.org/10.1111/j.1151-2916.1996.tb08929.x" target="_blank" rel="noopener">doi:10.1111/j.1151-2916.1996.tb08929.x</a></li>
+    <li id="ref3">L. Besra, M. Liu. A review on fundamentals and applications of electrophoretic deposition (EPD). <i>Progress in Materials Science</i> 52 (2007) 1–61. <a href="https://doi.org/10.1016/j.pmatsci.2006.07.001" target="_blank" rel="noopener">doi:10.1016/j.pmatsci.2006.07.001</a></li>
+    <li id="ref4">B. Ferrari, R. Moreno. EPD kinetics: a review. <i>Journal of the European Ceramic Society</i> 30 (2010) 1069–1078.</li>
+    <li id="ref5">M. Diba, D. W. H. Fam, A. R. Boccaccini. Electrophoretic deposition of graphene-related materials: a review of the fundamentals. <i>Progress in Materials Science</i> 82 (2016).</li>
+    <li id="ref6">H. Ohshima. A simple expression for Henry's function for the retardation effect in electrophoresis of spherical colloidal particles. <i>Journal of Colloid and Interface Science</i> 168 (1994) 269–271. <a href="https://doi.org/10.1006/jcis.1994.1419" target="_blank" rel="noopener">doi:10.1006/jcis.1994.1419</a></li>
+    <li id="ref7">A. R. Boccaccini, I. Zhitomirsky. Application of electrophoretic and electrolytic deposition techniques in ceramics processing. <i>Current Opinion in Solid State and Materials Science</i> 6 (2002) 251–260. <a href="https://doi.org/10.1016/S1359-0286(02)00080-3" target="_blank" rel="noopener">doi:10.1016/S1359-0286(02)00080-3</a></li>
+    <li id="ref8">Toray Composite Materials America. TORAYCA T700S technical data sheet (electric resistivity 1.6 × 10⁻³ Ω·cm). <a href="https://toraycma.com/wp-content/uploads/T700S-Technical-Data-Sheet-1.pdf" target="_blank" rel="noopener">PDF</a></li>
+  </ol>
+  <p class="note">Metal resistivities are standard handbook values at room temperature; carbon fibre resistivity from the Toray T700S datasheet (1.6 × 10⁻³ Ω·cm). Graphite foil and carbon paper vary strongly between products: use your datasheet or a measured sheet resistance. Densities of graphene, rGO, GO and MXene flakes depend on oxidation, hydration and terminations and are approximate. Solvent properties are approximate handbook values at 25 °C. Conductivity and ionic strength of a real suspension depend on dispersants, additives and water content, so measure them. Particle densities are bulk crystal values.</p>
+</section>
+
+<section class="tool" id="about">
+  <h2>About</h2>
+  <p class="note">Part of <a href="../index.html">Battery Bench Tools</a> by <a href="/">Dr Richa Chaudhary</a>. For charge-driven deposition (plating, electrolytic and anodic deposition) use the <a href="../deposition.html">Faraday deposition calculator</a>. All calculations run in your browser; nothing is sent anywhere. For research and teaching: check against your own measurements and follow your lab's safety rules. Version 1.0 · 30 November 2026.</p>
+</section>
+</main>
+<footer>© 2026 Richa Chaudhary · Text and data CC BY 4.0</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:NaN};
+const radio=n=>document.querySelector(`input[name="${n}"]:checked`).value;
+const EPS0=8.8541878e-12,KB=1.380649e-23,NA=6.02214076e23,QE=1.602176634e-19,T=298.15,G=9.81;
+function fmt(x,d){if(!isFinite(x))return '–';const a=Math.abs(x);if(d===undefined)d=a>=100?1:a>=10?2:3;return x.toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:Math.min(d,a>=100?0:d)})}
+function tfmt(min){if(!isFinite(min))return '–';if(min<1)return fmt(min*60,1)+' s';if(min<120)return fmt(min,1)+' min';return fmt(min/60,2)+' h'}
+function curr(mA){if(!isFinite(mA))return '–';const a=Math.abs(mA);if(a<1)return fmt(mA*1000,1)+' µA';if(a>=1000)return fmt(mA/1000,3)+' A';return fmt(mA,3)+' mA'}
+function res(k,v,main){return `<div class="res${main?' main':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`}
+function msgs(list){$('msg').innerHTML=list.map(([t,s])=>`<div class="msg ${t}">${s}</div>`).join('')}
+
+// name, εr, η mPa·s, ρ g/cm³, cp J/gK, default σ µS/cm, default I mM, aqueous
+const SOLV=[['Ethanol',24.5,1.07,0.785,2.44,5,0.01,0],['Water',78.4,0.89,0.997,4.18,100,1,1],['Methanol',32.7,0.54,0.787,2.53,5,0.01,0],['Isopropanol (2-propanol)',19.9,2.04,0.781,2.60,2,0.01,0],['n-Butanol',17.5,2.54,0.81,2.39,2,0.01,0],['Acetone',20.7,0.31,0.785,2.17,5,0.01,0],['Acetonitrile',35.9,0.34,0.786,2.23,10,0.01,0],['N-methyl-2-pyrrolidone (NMP)',32.2,1.67,1.028,1.71,5,0.01,0],['Custom',20,1,1,2.5,5,0.01,0]];
+const PART=[['LiFePO₄ (LFP)',3.6],['Graphite',2.26],['Carbon black',1.8],['NMC (layered oxide)',4.7],['LiMn₂O₄ (LMO)',4.2],['Li₄Ti₅O₁₂ (LTO)',3.5],['Silicon',2.33],['MnO₂',5.0],['Al₂O₃',3.95],['TiO₂',4.2],['Hydroxyapatite',3.16],['Graphene (approx.)',2.2,'2d'],['Reduced graphene oxide, rGO (approx.)',2.0,'2d'],['Graphene oxide, GO (approx.)',1.8,'2d'],['MXene Ti₃C₂Tₓ (approx.)',3.8,'2d'],['Custom',3.0]];
+
+// electrode materials: name, resistivity Ω·m, class
+const EMAT=[['Aluminium (Al)',2.65e-8,'al'],['Copper (Cu)',1.68e-8,'cu'],['Nickel (Ni)',6.99e-8,'ni'],['Stainless steel (304)',7.2e-7,'ss'],['Titanium (Ti)',4.2e-7,'ti'],['Platinum (Pt)',1.06e-7,'noble'],['Gold (Au)',2.44e-8,'noble'],['Carbon fibre (T700S datasheet)',1.6e-5,'c'],['Graphite foil (typical, check datasheet)',1e-5,'c'],['Carbon paper (typical in-plane, check datasheet)',5.8e-5,'c'],['Custom (enter sheet resistance)',1e-7,'x']];
+const EFORM=['Foil / sheet','Plate','Mesh','Foam','Paper / felt','Wire'];
+/* chart helper */
+const CH={};
+function niceTicks(a,b,n){const span=b-a||1;const step0=span/n;const p=Math.pow(10,Math.floor(Math.log10(step0)));const f=step0/p;const st=(f<1.5?1:f<3?2:f<7?5:10)*p;const t=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)t.push(+v.toFixed(10));t.d=Math.max(0,-Math.floor(Math.log10(st)+1e-9));return t}
+function chart(id,spec){CH[id]=spec;const el=$(id);if(!spec){el.innerHTML='';return}
+  const W=Math.max(300,el.clientWidth||600),narrow=W<520,H=narrow?230:260,pl=narrow?50:60,pr=14,pt=14,pb=narrow?40:44;
+  const {x0,x1,y0,y1}=spec;const X=v=>pl+(W-pl-pr)*(v-x0)/(x1-x0),Y=v=>pt+(H-pt-pb)*(1-(v-y0)/(y1-y0));const cy=v=>Math.min(y1,Math.max(y0,v));
+  let g='';const yt=niceTicks(y0,y1,narrow?4:5),xt=niceTicks(x0,x1,narrow?4:6);
+  yt.forEach(t=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${t.toLocaleString('en-GB',{minimumFractionDigits:yt.d,maximumFractionDigits:yt.d})}</text>`});
+  xt.forEach(t=>{g+=`<text x="${X(t)}" y="${H-pb+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${t.toLocaleString('en-GB',{minimumFractionDigits:xt.d,maximumFractionDigits:xt.d})}</text>`});
+  (spec.hlines||[]).forEach(h=>{if(h.y>=y0&&h.y<=y1)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.color||'var(--muted)'}" stroke-dasharray="5 4"/><text x="${W-pr-6}" y="${Y(h.y)-5}" text-anchor="end" font-size="11" fill="${h.color||'var(--muted)'}" stroke="var(--card)" stroke-width="4" paint-order="stroke">${h.label||''}</text>`});
+  (spec.series||[]).forEach(se=>{const pts=se.pts.filter(p=>isFinite(p[1])).map(p=>`${X(p[0]).toFixed(1)},${Y(cy(p[1])).toFixed(1)}`).join(' ');g+=`<polyline points="${pts}" fill="none" stroke="${se.color}" stroke-width="${se.w||2}" ${se.dash?`stroke-dasharray="${se.dash}"`:''} stroke-linejoin="round"/>`});
+  (spec.points||[]).forEach(p=>{if(!isFinite(p.x)||!isFinite(p.y))return;const px=X(Math.min(x1,Math.max(x0,p.x))),py=Y(cy(p.y));const left=px>W*0.6;g+=`<circle cx="${px}" cy="${py}" r="6" fill="${p.color||'var(--accent2)'}" stroke="var(--card)" stroke-width="2"/><text x="${px+(left?-10:10)}" y="${py+18}" text-anchor="${left?'end':'start'}" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${p.label}</text>`});
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--muted)"/><line x1="${pl}" x2="${pl}" y1="${pt}" y2="${H-pb}" stroke="var(--muted)"/>`;
+  g+=`<text x="${(pl+W-pr)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${spec.xlabel}</text><text transform="translate(12 ${(pt+H-pb)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">${spec.ylabel}</text>`;
+  const leg=(spec.series||[]).filter(s=>s.label);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${spec.aria||''}">${g}</svg>`+(leg.length?`<div class="legend">${leg.map(s=>`<span><i style="background:${s.color}"></i>${s.label}</span>`).join('')}</div>`:'');}
+const ro=new ResizeObserver(()=>{for(const k in CH)chart(k,CH[k])});
+
+
+/* ---- electrode shape widget: coin / pouch / area ---- */
+function initShapes(){document.querySelectorAll('.shape').forEach(sh=>{const A=sh.querySelector('input[id]');
+  const upd=fire=>{const k=sh.querySelector('.shk').value;sh.querySelector('.s-coin').classList.toggle('hide',k!=='coin');sh.querySelector('.s-pouch').classList.toggle('hide',k!=='pouch');A.readOnly=k!=='area';A.classList.toggle('ro',k!=='area');
+    if(k==='coin'){const d=parseFloat(sh.querySelector('.sd').value);A.value=+(Math.PI*(d/20)**2).toFixed(4)}
+    if(k==='pouch'){A.value=+(parseFloat(sh.querySelector('.sw').value)*parseFloat(sh.querySelector('.sl').value)/100).toFixed(4)}
+    if(fire)A.dispatchEvent(new Event('input',{bubbles:true}))};
+  sh.querySelectorAll('.shk,.sd,.sw,.sl').forEach(e=>e.addEventListener('input',()=>upd(true)));sh._upd=upd;upd(false)})}
+function copyShape(fromId,toId){const f=$(fromId).closest('.shape'),t=$(toId).closest('.shape');['.shk','.sd','.sw','.sl'].forEach(s=>t.querySelector(s).value=f.querySelector(s).value);$(toId).value=$(fromId).value;t._upd(false)}
+function setArea(id,a){const t=$(id).closest('.shape');t.querySelector('.shk').value='area';$(id).value=a;t._upd(false)}
+
+
+/* ---- "how this was calculated" boxes ---- */
+const sci=x=>{if(!isFinite(x)||x===0)return fmt(x);const e=Math.floor(Math.log10(Math.abs(x)));const m=x/Math.pow(10,e);const sup=String(e).replace(/-/g,'⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);return `${m.toFixed(3)}×10${sup}`};
+
+function explain(id,title,rows){const el=$(id);if(!el)return;const was=el.querySelector('details');const open=was?was.open:true;
+  el.innerHTML=`<details class="steps"${open?' open':''}><summary>${title||'How this was calculated, with your numbers'}</summary><ol>${rows.filter(Boolean).map(r=>`<li>${r}</li>`).join('')}</ol></details>`}
+const q=(x,d)=>`<b>${fmt(x,d)}</b>`;
+function shapeTxt(id,name){const sh=$(id).closest('.shape');if(!sh)return `${name} = ${q(num(id),3)} cm²`;const k=sh.querySelector('.shk').value,A=num(id);
+  if(k==='coin'){const d=parseFloat(sh.querySelector('.sd').value);return `${name} (coin): π × (d / 20)² = π × (${fmt(d,2)} mm / 20)² = ${q(A,3)} cm² <span class="why">d/20 turns a diameter in mm into a radius in cm</span>`}
+  if(k==='pouch'){const w=parseFloat(sh.querySelector('.sw').value),l=parseFloat(sh.querySelector('.sl').value);return `${name} (pouch): W × L / 100 = ${fmt(w,2)} mm × ${fmt(l,2)} mm / 100 = ${q(A,3)} cm² <span class="why">÷100 turns mm² into cm²</span>`}
+  return `${name}: entered directly = ${q(A,3)} cm²`}
+
+/* ---------- physics ---------- */
+function inputs(){
+  const fibre=radio('geo')==='fibre';
+  const o={er:num('er'),eta:num('eta')*1e-3,rl:num('rl'),cp:num('cp'),sig:num('sig')*1e-4 /*S/m*/,ion:num('ion'),rp:num('rp'),dp:num('dp')*1e-6,C:num('C') /*kg/m3*/,Vs:num('Vs')*1e-6,
+    f:num('f'),Ac:num('Ac'),gap:num('gap')*1e-2,pk:num('pk')/100,sd:num('sd'),drv:radio('drv'),U:num('U'),I:num('I')*1e-3,t:num('t')*60,fibre};
+  o.rf=1;
+  if(fibre){const d=num('fd')*1e-4,L=num('fl'),N=num('fn');o.r=d/2;o.L=L;o.N=N;o.Aw=Math.PI*d*L*N;o.Af=num('Ap')}else{o.Aw=num('Aw');o.Af=o.Aw;o.rf=Math.max(1,num('we_rf')||1)}
+  // electrode resistances (Ω): sheet resistance × L/w, or ρ·L/(w·t); fibre tow: ρ·L/(N·π·r²)
+  const wm=EMAT[$('we_m').selectedIndex],cm=EMAT[$('ce_m').selectedIndex];o.wm=wm;o.cm=cm;o.wf=$('we_f').value;o.cf=$('ce_f').value;
+  const R=(rs,rho,L,w,t)=>rs>0?rs*L/w:rho*(L/100)/((w/100)*(t*1e-6));
+  if(fibre)o.Rw=wm[1]*(o.L/100)/(o.N*Math.PI*(o.r/100)**2);else o.Rw=R(num('we_rs'),wm[1],num('we_L'),num('we_w'),num('we_t'));
+  o.Rc=R(num('ce_rs'),cm[1],num('ce_L'),num('ce_w'),num('ce_t'));
+  o.Rel=(isFinite(o.Rw)?o.Rw:0)/2+(isFinite(o.Rc)?o.Rc:0)/2; // average ohmic drop factor (uniform current draw)
+  // mobility
+  const kinv=Math.sqrt(o.er*EPS0*KB*T/(2*NA*QE*QE*Math.max(o.ion,1e-9)));o.kinv=kinv;o.ka=(o.dp/2)/kinv;
+  if(radio('mob')==='mu'){o.mu=num('mu')*1e-8;o.zeta=NaN;o.fk=NaN}
+  else{const z=num('zeta')*1e-3;const m=$('model').value;const ka=o.ka;
+    o.fk=m==='smol'?1.5:m==='huckel'?1:1+1/(2*Math.pow(1+2.5/(ka*(1+2*Math.exp(-ka))),3));
+    o.mu=2*o.er*EPS0*z*o.fk/(3*o.eta);o.zeta=z}
+  return o}
+function thick(o,m_kg){ // µm
+  const v=m_kg*1000/(o.rp*o.pk); // cm3
+  if(!o.fibre)return v/(o.Aw*o.rf)*1e4;
+  return (Math.sqrt(o.r*o.r+v/o.N/(Math.PI*o.L))-o.r)*1e4}
+function massForThick(o,h_um){const h=h_um*1e-4;const v=o.fibre?Math.PI*o.L*((o.r+h)**2-o.r*o.r)*o.N:h*o.Aw*o.rf;return v*o.rp*o.pk/1000}
+function simulate(o,tEnd,f){f=f??o.f;const n=400,dt=tEnd/n;const m0=o.C*o.Vs;const Aw=o.Aw*1e-4,Af=o.Af*1e-4;const mu=Math.abs(o.mu);
+  let m=0,Q=0,E_J=0;const tr=[];let E0,E1,I0,I1,U0,U1,dV0;
+  const state=m=>{const h=thick(o,m)*1e-6; // m (flat: real thickness; fibre: shell, used as resistive layer)
+      const hh=Math.min(h,o.gap*0.95);
+      const geff=(o.gap-hh)+hh/o.sd;
+      if(o.drv==='V'){const E=o.U/(geff+o.sig*Af*o.Rel);const I=o.sig*E*Af;return {E,I,U:o.U,h:hh,dV:I*o.Rel}}
+      const j=o.I/Af;const E=j/o.sig;const U=j*geff/o.sig+o.I*o.Rel;return {E,I:o.I,U,h:hh,dV:o.I*o.Rel}};
+  for(let i=0;i<=n;i++){const t=i*dt;const s=state(m);if(i===0){E0=s.E;I0=s.I;U0=s.U;dV0=s.dV}
+    tr.push([t/60,m*1e6,s.I*1e3,s.U,s.E]);if(i===n){E1=s.E;I1=s.I;U1=s.U;break}
+    // RK2 on dm/dt = f mu E Aw C
+    const rate=(mm)=>{const st=state(mm);return f*mu*st.E*Aw*Math.max(0,(m0-mm)/o.Vs)};
+    const k1=rate(m),k2=rate(m+k1*dt);m=Math.min(m0,m+0.5*(k1+k2)*dt);Q+=s.I*dt;E_J+=s.U*s.I*dt}
+  const lin=f*mu*E0*Aw*o.C*tEnd; // ideal Hamaker
+  return {m,tr,E0,E1,I0,I1,U0,U1,Q,EJ:E_J,lin,m0,dV0}}
+function timeTo(o,mt){const m0=o.C*o.Vs;if(mt>=m0*0.999)return NaN;let hi=60;while(simulate(o,hi).m<mt&&hi<3.6e6)hi*=2;if(hi>=3.6e6)return NaN;let lo=0;for(let k=0;k<50;k++){const mid=(lo+hi)/2;if(simulate(o,mid).m<mt)lo=mid;else hi=mid}return hi}
+function driveFor(o,mt){const key=o.drv==='V'?'U':'I';const m0=o.C*o.Vs;if(mt>=m0*0.999)return NaN;let lo=0,hi=o[key]>0?o[key]:1;let k=0;while(simulate({...o,[key]:hi},o.t).m<mt&&k<40){hi*=2;k++}if(k>=40)return NaN;for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(simulate({...o,[key]:mid},o.t).m<mt)lo=mid;else hi=mid}return hi}
+
+/* ---------- UI ---------- */
+function svPreset(){const s=SOLV[$('sv').selectedIndex];$('er').value=s[1];$('eta').value=s[2];$('rl').value=s[3];$('cp').value=s[4];$('sig').value=s[5];$('ion').value=s[6]}
+function pmPreset(){$('rp').value=PART[$('pm').selectedIndex][1]}
+function fillE(){const o=EMAT.map(m=>`<option>${m[0]}</option>`).join('');$('we_m').innerHTML=o;$('ce_m').innerHTML=o;const f=EFORM.map(x=>`<option>${x}</option>`).join('');$('we_f').innerHTML=f;$('ce_f').innerHTML=f;$('we_m').selectedIndex=0;$('ce_m').selectedIndex=3;}
+function toggles(){const mz=radio('mob')==='zeta';document.querySelectorAll('.m-zeta').forEach(e=>e.classList.toggle('hide',!mz));document.querySelectorAll('.m-mu').forEach(e=>e.classList.toggle('hide',mz));
+  const fb=radio('geo')==='fibre';document.querySelectorAll('.we-flat').forEach(e=>e.classList.toggle('hide',fb));document.querySelectorAll('.g-flat').forEach(e=>e.classList.toggle('hide',fb));document.querySelectorAll('.g-fibre').forEach(e=>e.classList.toggle('hide',!fb));
+  const V=radio('drv')==='V';const sol=radio('solve');document.querySelector('.d-V').classList.toggle('hide',!V);document.querySelector('.d-I').classList.toggle('hide',V);
+  if(sol==='drive'){document.querySelector('.d-V').classList.add('hide');document.querySelector('.d-I').classList.add('hide')}
+  document.querySelector('.t-in').classList.toggle('hide',sol==='time');document.querySelector('.tg-in').classList.toggle('hide',sol==='after');}
+let lastCal=null;
+function calc(){toggles();const o=inputs();const w=[];const sol=radio('solve');
+  const bad=[o.er,o.eta,o.rl,o.sig,o.rp,o.dp,o.C,o.Vs,o.Aw,o.Ac,o.gap,o.pk,o.sd].some(v=>!(v>0))||!isFinite(o.mu)||o.mu===0;
+  if(bad){msgs([['bad','Fill in all fields with values above zero (zeta potential or mobility must not be zero).']]);$('out').innerHTML='';chart('ch_m',null);chart('ch_e',null);return}
+  const m0=o.C*o.Vs;const tgv=num('tg'),tgu=$('tgu').value;const mTarget=tgv>0?(tgu==='load'?tgv*o.Aw/1e6:massForThick(o,tgv)):NaN;
+  let tEnd=o.t,solved='';
+  if(sol==='time'){tEnd=timeTo(o,mTarget);solved=isFinite(tEnd)?tfmt(tEnd/60):'not reachable'}
+  if(sol==='drive'){const v=driveFor(o,mTarget);if(isFinite(v)){if(o.drv==='V')o.U=v;else o.I=v}solved=isFinite(v)?(o.drv==='V'?fmt(v,2)+' V':curr(v*1e3)):'not reachable'}
+  if(!(tEnd>0))tEnd=o.t>0?o.t:300;
+  const S=simulate(o,tEnd);const mg=S.m*1e6;const load=mg/o.Aw;const h=thick(o,S.m);
+  const vEP=Math.abs(o.mu)*S.E0;const vSed=Math.abs(o.rp-o.rl)*1000*G*o.dp*o.dp/(18*o.eta);
+  const dT=S.EJ/(o.Vs*1e6*o.rl*o.cp);
+  const sv=SOLV[$('sv').selectedIndex];const aq=sv[7]===1;
+  let html='';
+  if(sol==='time')html+=res('Time to target',solved,1);
+  if(sol==='drive')html+=res(o.drv==='V'?'Voltage needed':'Current needed',solved,1);
+  html+=res('Deposit mass',fmt(mg,3)+' mg',1)+res(o.fibre?'Loading (per fibre surface)':'Loading (per projected area)',fmt(load,3)+' mg/cm²',1)+res('Thickness',fmt(h,2)+' µm',1)+
+   res('Mobility μ',fmt(o.mu*1e8,3)+' µm·cm/(V·s)')+(isFinite(o.fk)?res('Henry factor f(κa)',fmt(o.fk,3)+` (κa = ${fmt(o.ka,o.ka<1?3:1)})`):'')+res('Debye length',fmt(o.kinv*1e9,o.kinv*1e9<10?2:1)+' nm')+
+   res('Field in suspension',`${fmt(S.E0/100,2)} → ${fmt(S.E1/100,2)} V/cm`)+
+   (o.drv==='V'?res('Current',`${curr(S.I0*1e3)} → ${curr(S.I1*1e3)}`):res('Cell voltage',`${fmt(S.U0,2)} → ${fmt(S.U1,2)} V`))+
+   res('Voltage lost in electrodes',`${fmt(S.dV0*1000,S.dV0<0.01?3:1)} mV (${fmt(S.dV0/(o.drv==='V'?o.U:S.U0)*100,2)} %)`)+res('Electrode resistance (W / C)',`${fmt(o.Rw,3)} / ${fmt(o.Rc,3)} Ω`)+res('Current density (working)',fmt(S.I0*1e3/o.Af,3)+' mA/cm²')+res('Current density (counter)',fmt(S.I0*1e3/o.Ac,3)+' mA/cm²')+
+   res('Charge passed',fmt(S.Q,2)+' C')+res('Mass per charge',S.Q>0?fmt(mg/S.Q,3)+' mg/C':'–')+
+   res('Ideal Hamaker (no depletion, constant field)',fmt(S.lin*1e6,3)+' mg')+res('Particles used from bath',`${fmt(mg/(m0*1e6)*100,1)} % of ${fmt(m0*1e6,1)} mg`)+
+   res('Particle speed: field / settling',`${fmt(vEP*1e6,2)} / ${fmt(vSed*1e6,3)} µm/s`)+res('Heating (upper bound)',fmt(dT,2)+' K');
+  $('out').innerHTML=html;
+  // warnings
+  const pol=o.mu<0?'anodic EPD: particles are negative and deposit on the positive electrode':'cathodic EPD: particles are positive and deposit on the negative electrode';
+  w.push(['ok',`Polarity: ${pol}.`]);
+  if(solved==='not reachable')w.push(['bad',`Target not reachable: the bath holds ${fmt(m0*1e6,1)} mg of particles, or the drive needed is unrealistic. Increase solids loading or volume.`]);
+  if(isFinite(mTarget)&&mTarget>=m0)w.push(['bad',`The target needs ${fmt(mTarget*1e6,1)} mg but the bath only holds ${fmt(m0*1e6,1)} mg.`]);
+  if(o.f>1)w.push(['bad','f above 1 is not physical: it is the fraction of arriving particles that stay.']);
+  if(mg/(m0*1e6)>0.3)w.push(['warn',`${fmt(mg/(m0*1e6)*100,0)} % of the particles have left the bath. Deposition slows (depletion is included), and the remaining suspension may change conductivity and stability.`]);
+  if(aq&&(o.drv==='V'?o.U:S.U1)>1.23)w.push(['warn','Water electrolysis starts above about 1.23 V (in practice ~2 V with overpotentials). Gas bubbles make aqueous EPD deposits porous and uneven. Use low voltage, pulsed or AC fields, or additives.']);
+  if(!aq&&S.I0*1e3/o.Af>1)w.push(['warn','Current density above ~1 mA/cm² in an organic suspension means many free ions: much of the current is carried by them, not the particles. Check water content and additive concentration.']);
+  if(o.Ac<o.Af)w.push(['warn',`The counter electrode is smaller than the working electrode, so current density at the counter is ${fmt(o.Af/o.Ac,1)} × higher. Expect gas or side reactions there and a non-uniform field. Use a counter at least as large as the working electrode.`]);
+  if(isFinite(o.zeta)&&Math.abs(o.zeta)<0.025)w.push(['warn','|ζ| below ~25–30 mV: suspension stability is usually poor (flocculation, settling). Consider a dispersant or charging agent.']);
+  if(isFinite(o.zeta)&&Math.abs(o.zeta)>0.05)w.push(['warn','|ζ| above ~50 mV: the Henry/Ohshima formula overestimates mobility because it neglects relaxation. Prefer a measured mobility.']);
+  if(vSed>0.1*vEP)w.push(['warn',`Settling speed is ${fmt(vSed/vEP*100,0)} % of the electrophoretic speed: large or dense particles settle during deposition, giving a thicker deposit at the bottom of a vertical electrode. Stir, use smaller particles, or a horizontal set-up.`]);
+  if(dT>5)w.push(['warn',`The suspension may warm by up to ${fmt(dT,1)} K (no heat loss assumed). Heating changes viscosity and conductivity and can cause convection.`]);
+  if(o.sd<1&&o.drv==='V'&&S.E1<0.7*S.E0)w.push(['warn',`At constant voltage the deposit's resistance lowers the field by ${fmt((1-S.E1/S.E0)*100,0)} %, so the deposition rate falls with time. Constant current keeps the field in the suspension steady.`]);
+  const workAnode=o.mu<0;
+  const roleMsg=(m,role,form,who)=>{const c=m[2];
+    if(role==='anode'){
+      if(c==='al')return ['warn',`${who} (${m[0]}) is the positive electrode: aluminium grows an insulating oxide when polarised positively, especially with water present. The voltage drop across it rises during deposition and the deposit can be uneven or adhere poorly.`];
+      if(c==='cu'||c==='ni'||c==='ss')return ['warn',`${who} (${m[0]}) is the positive electrode: it can oxidise or dissolve, especially in water or wet solvents. Metal ions then enter the suspension and can destabilise it or end up in the deposit.`];
+      if(c==='ti')return ['warn',`${who} (${m[0]}) is the positive electrode: titanium passivates (TiO₂), so its contact resistance can increase during deposition.`];
+      if(c==='c')return ['ok',`${who} (${m[0]}) is the positive electrode: carbon is mostly stable, but at high positive potential in water its surface oxidises, which can change wetting and adhesion.`];
+      if(c==='noble')return ['ok',`${who} (${m[0]}) is the positive electrode: stable.`];}
+    else if(aq)return ['warn',`${who} (${m[0]}) is the negative electrode: in water it evolves hydrogen above ~1.2 V. Bubbles at the ${who.toLowerCase()} disturb the deposit${who==='Working electrode'?'':' less, but stir the suspension'}.`];
+    return null};
+  [[o.wm,workAnode?'anode':'cathode',o.wf,'Working electrode'],[o.cm,workAnode?'cathode':'anode',o.cf,'Counter electrode']].forEach(a=>{const r=roleMsg(...a);if(r)w.push(r)});
+  const dvp=S.dV0/(o.drv==='V'?o.U:S.U0);
+  if(dvp>0.05)w.push(['warn',`${fmt(dvp*100,0)} % of the voltage is lost along the electrodes. The field is weaker far from the contact, so the deposit is thicker near the contact. Contact the electrode on two sides, use a thicker or more conductive substrate, or a lower current.`]);
+  else if(dvp>0.01)w.push(['ok',`${fmt(dvp*100,1)} % of the voltage is lost along the electrodes: small, but expect a slightly thicker deposit near the contact.`]);
+  if(!o.fibre&&o.rf>1)w.push(['ok',`Thickness uses the true surface area (${fmt(o.rf,1)} × projected). Loading is per projected area, as usually reported.`]);
+  if(['Mesh','Foam','Paper / felt'].includes(o.wf)&&!o.fibre&&o.rf===1)w.push(['warn','Mesh, foam and paper have far more surface than their projected area. Enter a true-to-projected area ratio, or the thickness will be overestimated.']);
+  if(PART[$('pm').selectedIndex][2]==='2d')w.push(['warn','2D flakes (graphene, rGO, GO, MXene): the mobility formulas assume spheres, so use a measured mobility if you can. Enter the lateral flake size as particle size. Flakes stack densely and in-plane, so packing density can differ a lot from powders; densities listed are approximate.']);
+  if(o.fibre)w.push(['ok','Fibre mode: deposition area is the total fibre surface; field and current use the projected tow area. Inner fibres are screened by outer ones, so outer fibres get more than the average shown.']);
+  if(o.f===1&&radio('mob')==='zeta')w.push(['ok','f = 1 is the ideal case. Weigh one deposit and use the calibration box to find your real f.']);
+  msgs(w);
+  const sv2=SOLV[$('sv').selectedIndex];const geff=o.gap*100;
+  explain('steps',null,[
+   radio('mob')==='zeta'?`Debye length κ⁻¹ = √(εr ε₀ kT ÷ (2 N_A e² I)) with εr = ${fmt(o.er,1)}, I = ${fmt(o.ion,4)} mM = ${fmt(o.ion,4)} mol/m³ → ${q(o.kinv*1e9,2)} nm <span class="why">thin double layer = high ionic strength or polar solvent</span>`:null,
+   radio('mob')==='zeta'?`κa = particle radius ÷ Debye length = ${fmt(o.dp*1e9/2,0)} nm ÷ ${fmt(o.kinv*1e9,2)} nm = ${q(o.ka,3)}; Henry factor f(κa) = ${q(o.fk,3)} <span class="why">f = 1 (Hückel, κa ≪ 1) … 1.5 (Smoluchowski, κa ≫ 1)</span>`:null,
+   radio('mob')==='zeta'?`Mobility μ = 2 εr ε₀ ζ f(κa) ÷ (3η) = 2 × ${fmt(o.er,1)} × 8.854×10⁻¹² F/m × ${fmt(o.zeta,4)} V × ${fmt(o.fk,3)} ÷ (3 × ${fmt(o.eta,5)} Pa·s) = <b>${sci(o.mu)}</b> m²/(V·s) = ${q(o.mu*1e8,3)} µm·cm/(V·s)`:`Mobility entered: ${q(o.mu*1e8,3)} µm·cm/(V·s) = ${sci(o.mu)} m²/(V·s)`,
+   o.fibre?`Coated area = fibre surface = π × d × L × N = ${q(o.Aw,2)} cm²; field and current use the projected tow area ${fmt(o.Af,2)} cm²`:shapeTxt('Aw','Working electrode area'),
+   `Electrode resistance: working ${fmt(o.Rw,4)} Ω, counter ${fmt(o.Rc,4)} Ω; average voltage lost = I × (R_w + R_c) ÷ 2 = ${q(S.dV0*1000,3)} mV <span class="why">÷2 because current enters along the electrode, so on average it travels half the length</span>`,
+   o.drv==='V'?`Field in suspension = U ÷ [gap + σ·A·(R_w+R_c)/2] = ${fmt(o.U,2)} V ÷ ${fmt(geff,3)} cm (+ electrode drop) = ${q(S.E0/100,3)} V/cm at the start`:`Field in suspension = j ÷ σ = (${fmt(o.I*1000,4)} mA ÷ ${fmt(o.Af,3)} cm²) ÷ ${fmt(o.sig*1e4,2)} µS/cm = ${q(S.E0/100,3)} V/cm <span class="why">constant current fixes the field in the suspension, whatever the deposit does</span>`,
+   `Current = σ × E × A = ${sci(o.sig)} S/m × ${fmt(S.E0,1)} V/m × ${sci(o.Af*1e-4)} m² = ${q(S.I0*1000,4)} mA; current density at working = ${fmt(S.I0*1000,4)} ÷ ${fmt(o.Af,3)} = ${q(S.I0*1000/o.Af,4)} mA/cm², at counter = ÷ ${fmt(o.Ac,3)} cm² = ${q(S.I0*1000/o.Ac,4)} mA/cm²`,
+   `Initial deposition rate (Hamaker) = f × |μ| × E × A × C = ${fmt(o.f,3)} × ${sci(Math.abs(o.mu))} m²/(V·s) × ${fmt(S.E0,1)} V/m × ${sci(o.Aw*1e-4)} m² × ${fmt(o.C,3)} kg/m³ = ${q(o.f*Math.abs(o.mu)*S.E0*o.Aw*1e-4*o.C*1e6*60,4)} mg/min`,
+   `The calculator then steps through time (400 steps): after each step it lowers the concentration (particles used: C = (m₀ − m) ÷ V, m₀ = ${fmt(m0*1e6,2)} mg) and recomputes the field with the new deposit thickness. Result after ${tfmt(tEnd/60)}: ${q(mg,3)} mg (ideal straight line: ${fmt(S.lin*1e6,3)} mg)`,
+   `Loading = ${fmt(mg,3)} mg ÷ ${fmt(o.Aw,3)} cm² = ${q(load,3)} mg/cm²; thickness = mass ÷ (ρ × packing × area${o.rf>1?' × '+fmt(o.rf,1):''}) = ${fmt(mg,3)} mg ÷ (${fmt(o.rp,2)} g/cm³ × ${fmt(o.pk,2)} × ${fmt(o.Aw*o.rf,3)} cm²) = ${q(h,2)} µm`,
+   `Mass per charge = ${fmt(mg,3)} mg ÷ ${fmt(S.Q,3)} C = ${q(S.Q>0?mg/S.Q:NaN,3)} mg/C <span class="why">compare with Faraday: this is not set by charge, which is why EPD needs its own equation</span>`,
+   `Heating bound ΔT = energy ÷ (mass × heat capacity) = ${fmt(S.EJ,2)} J ÷ (${fmt(o.Vs*1e6*o.rl,1)} g × ${fmt(o.cp,2)} J/(g·K)) = ${q(dT,3)} K`,
+   `Settling speed (Stokes) = Δρ g d² ÷ (18η) = ${q(vSed*1e6,4)} µm/s vs electrophoretic speed μE = ${q(vEP*1e6,3)} µm/s`]);
+  // charts
+  const mmeas=num('mm'),tmeas=num('mt');const tCh=Math.max(tEnd,tmeas>0?tmeas*60:0)*1.3;const S2=simulate(o,tCh);const tr=S2.tr;
+  const yM=Math.max(S2.m*1e6*1.15,sol!=='after'&&isFinite(mTarget)?mTarget*1e6*1.2:0,mmeas>0?mmeas*1.3:0,1e-6);
+  const linPts=tr.map(p=>[p[0],S.lin*1e6*p[0]*60/tEnd]);
+  const hl=[];if(m0*1e6<=yM)hl.push({y:m0*1e6,label:'all particles in bath'});if(isFinite(mTarget)&&sol!=='after')hl.push({y:mTarget*1e6,label:'target',color:'var(--ok)'});
+  const pts=[{x:tEnd/60,y:mg,label:`${fmt(mg,2)} mg · ${fmt(h,1)} µm`}];if(mmeas>0&&tmeas>0)pts.push({x:tmeas,y:mmeas,label:'measured',color:'var(--accent)'});
+  chart('ch_m',{x0:0,x1:tCh/60,y0:0,y1:yM,xlabel:'Time (min)',ylabel:'Deposit mass (mg)',aria:'Deposit mass versus time',hlines:hl,
+    series:[{pts:linPts,color:'var(--muted)',dash:'5 4',label:'ideal Hamaker'},{pts:tr.map(p=>[p[0],p[1]]),color:'var(--accent)',w:2.6,label:'this calculation (depletion + deposit resistance)'}],points:pts});
+  if(o.drv==='V')chart('ch_e',{x0:0,x1:tCh/60,y0:0,y1:Math.max(...tr.map(p=>p[2]))*1.15||1,xlabel:'Time (min)',ylabel:'Current (mA)',aria:'Current versus time',series:[{pts:tr.map(p=>[p[0],p[2]]),color:'var(--accent2)',w:2.2,label:'current at constant voltage'}]});
+  else chart('ch_e',{x0:0,x1:tCh/60,y0:0,y1:Math.max(...tr.map(p=>p[3]))*1.15||1,xlabel:'Time (min)',ylabel:'Cell voltage (V)',aria:'Voltage versus time',series:[{pts:tr.map(p=>[p[0],p[3]]),color:'var(--accent2)',w:2.2,label:'voltage at constant current'}]});
+  // calibration
+  lastCal=null;
+  if(mmeas>0&&tmeas>0){const target=mmeas/1e6;if(target>=m0)$('cal').innerHTML=res('Calibration','measured mass is more than the bath holds: check inputs');
+    else{let lo=0,hi=1;let k=0;while(simulate(o,tmeas*60,hi).m<target&&k<40){hi*=2;k++}
+      for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(simulate(o,tmeas*60,mid).m<target)lo=mid;else hi=mid}
+      lastCal=hi;$('cal').innerHTML=res('Fitted f',fmt(hi,3),1)+res('Effective |f × μ|',fmt(hi*Math.abs(o.mu)*1e8,3)+' µm·cm/(V·s)',1)+
+        (hi>1?`<div class="msg warn" style="grid-column:1/-1">f above 1: the deposit is heavier than the ideal model allows. Likely causes: real mobility or field higher than entered, liquid or binder trapped in the deposit, or particles reaching the electrode by convection or settling.</div>`:'')}}
+  else $('cal').innerHTML='';
+}
+/* wiring */
+$('sv').innerHTML=SOLV.map(s=>`<option>${s[0]}</option>`).join('');$('pm').innerHTML=PART.map(s=>`<option>${s[0]}</option>`).join('');
+fillE();initShapes();svPreset();pmPreset();
+$('sv').onchange=()=>{svPreset();calc()};$('pm').onchange=()=>{pmPreset();calc()};
+document.querySelectorAll('#calc input, #calc select').forEach(e=>{if(e.id!=='sv'&&e.id!=='pm')e.addEventListener('input',calc)});
+document.querySelectorAll('input[name=geo]').forEach(r=>r.addEventListener('input',()=>{if(radio('geo')==='fibre'){$('we_m').selectedIndex=7;$('we_f').value='Foil / sheet';}calc()}));
+$('use').onclick=()=>{if(lastCal){$('f').value=+lastCal.toPrecision(4);$('mm').value='';$('mt').value='';calc()}};
+['ch_m','ch_e'].forEach(i=>ro.observe($(i)));
+calc();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('../sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').hidden=false}).catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
