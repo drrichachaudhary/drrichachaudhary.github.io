@@ -9,6 +9,12 @@
 <link rel="canonical" href="https://richachaudhary.com/tools/epd-calculator/">
 <meta property="og:title" content="EPD Calculator — Electrophoretic Deposition">
 <meta property="og:description" content="Deposit mass, thickness and time for electrophoretic deposition, from zeta potential, field or current, with depletion and deposit resistance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://richachaudhary.com/tools/epd-calculator/">
+<meta property="og:image" content="https://richachaudhary.com/tools/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5b3a8c">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -58,7 +64,7 @@ summary{cursor:pointer;font-weight:600;font-size:.93rem}
 .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);padding:8px 10px;border-radius:8px;overflow-x:auto;white-space:pre}
 .learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.88rem}
 .learn a,.learn span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
-.learn span{color:var(--muted)}
+.learn span{color:var(--muted)}.learn:has(span):not(:has(a))::before{content:'Related lectures (videos in production):';align-self:center;font-size:.85rem;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.78rem;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
@@ -99,6 +105,7 @@ h3.grp{font-size:.95rem;margin:16px 0 6px;color:var(--accent)}
   <h1>EPD Calculator</h1>
   <p class="lead">Electrophoretic deposition, step by step: from the solvent, the particles and their zeta potential to field or current, then deposit mass, loading and thickness over time. Runs at constant voltage or constant current. Accounts for the suspension running out of particles and the growing deposit, checks for settling, heating and gas evolution, and can be calibrated with one weighed deposit.<span class="badge" id="offline" hidden>Available offline</span></p>
 </header>
+<div style="max-width:980px;margin:0 auto;padding:0 18px"><p class="note" role="note" style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0 0"><b style="color:var(--accent)">Beta, v1.5.</b> Colleagues are checking the numbers. If any result disagrees with your own measurement or a published value, please email <a href="mailto:richac@chalmers.se?subject=Battery%20Bench%20Tools%20feedback">richac@chalmers.se</a> with the inputs you used.</p></div>
 <nav class="toc"><div>
   <a href="../index.html">← All tools</a><a href="../deposition.html">Faraday deposition</a><a href="#calc">Calculator</a><a href="#method">Equations</a><a href="#references">References</a><a href="#author">Author's papers</a>
 </div></nav>
@@ -248,14 +255,14 @@ settling          v_sed = (ρ_p − ρ_l) g d² / (18 η)   vs   v_EP = μ E</di
     <li id="ref5">M. Diba, D. W. H. Fam, A. R. Boccaccini. Electrophoretic deposition of graphene-related materials: a review of the fundamentals. <i>Progress in Materials Science</i> 82 (2016).</li>
     <li id="ref6">H. Ohshima. A simple expression for Henry's function for the retardation effect in electrophoresis of spherical colloidal particles. <i>Journal of Colloid and Interface Science</i> 168 (1994) 269–271. <a href="https://doi.org/10.1006/jcis.1994.1419" target="_blank" rel="noopener">doi:10.1006/jcis.1994.1419</a></li>
     <li id="ref7">A. R. Boccaccini, I. Zhitomirsky. Application of electrophoretic and electrolytic deposition techniques in ceramics processing. <i>Current Opinion in Solid State and Materials Science</i> 6 (2002) 251–260. <a href="https://doi.org/10.1016/S1359-0286(02)00080-3" target="_blank" rel="noopener">doi:10.1016/S1359-0286(02)00080-3</a></li>
-    <li id="ref8">Toray Composite Materials America. TORAYCA T700S technical data sheet (electric resistivity 1.6 × 10⁻³ Ω·cm). <a href="https://toraycma.com/wp-content/uploads/T700S-Technical-Data-Sheet-1.pdf" target="_blank" rel="noopener">PDF</a></li>
+    <li id="ref8">Toray Composite Materials America. TORAYCA T700S technical data sheet (electric resistivity 1.6 × 10⁻³ Ω·cm). <a href="https://www.toraycma.com/resources/data-sheets/" target="_blank" rel="noopener">PDF</a></li>
   </ol>
   <p class="note">Metal resistivities are standard handbook values at room temperature; carbon fibre resistivity from the Toray T700S datasheet (1.6 × 10⁻³ Ω·cm). Graphite foil and carbon paper vary strongly between products: use your datasheet or a measured sheet resistance. Densities of graphene, rGO, GO and MXene flakes depend on oxidation, hydration and terminations and are approximate. Solvent properties are approximate handbook values at 25 °C. Conductivity and ionic strength of a real suspension depend on dispersants, additives and water content, so measure them. Particle densities are bulk crystal values.</p>
 </section>
 
 <section class="tool" id="about">
   <h2>About</h2>
-  <p class="note">Part of <a href="../index.html">Battery Bench Tools</a> by <a href="/">Dr Richa Chaudhary</a>. For charge-driven deposition (plating, electrolytic and anodic deposition) use the <a href="../deposition.html">Faraday deposition calculator</a>. All calculations run in your browser; the numbers you type are never sent anywhere. Visits are counted anonymously (Cloudflare Web Analytics, no cookies). For research and teaching: check against your own measurements and follow your lab's safety rules. Version 1.0 · 30 November 2026.</p>
+  <p class="note">Part of <a href="../index.html">Battery Bench Tools</a> by <a href="/">Dr Richa Chaudhary</a>. For charge-driven deposition (plating, electrolytic and anodic deposition) use the <a href="../deposition.html">Faraday deposition calculator</a>. All calculations run in your browser; the numbers you type are never sent anywhere. Visits are counted anonymously (Cloudflare Web Analytics, no cookies). For research and teaching: check against your own measurements and follow your lab's safety rules. Version 1.5 (beta) · 30 November 2026.</p>
 </section>
 </main>
 <footer>© 2026 Richa Chaudhary · Text and data CC BY 4.0</footer>
