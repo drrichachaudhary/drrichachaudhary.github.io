@@ -9,21 +9,21 @@
 <link rel="canonical" href="https://richachaudhary.com/tools/epd-calculator/">
 <meta property="og:title" content="EPD Calculator — Electrophoretic Deposition">
 <meta property="og:description" content="Deposit mass, thickness and time for electrophoretic deposition, from zeta potential, field or current, with depletion and deposit resistance.">
-<meta name="theme-color" content="#1f4e5f">
+<meta name="theme-color" content="#5b3a8c">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EPD Calculator — Electrophoretic Deposition","url":"https://richachaudhary.com/tools/epd-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"Richa Chaudhary","url":"https://richachaudhary.com"},"description":"Electrophoretic deposition calculator: deposit mass, loading and thickness versus time at constant voltage or current, zeta potential to mobility, depletion, deposit resistance, calibration."}</script>
 <style>
-:root{--bg:#fbfaf7;--card:#fff;--ink:#1c2326;--muted:#5b6770;--line:#e3e0d8;--accent:#1f4e5f;--accent2:#c0612b;--ok:#2f7d4f;--warn:#a86a00;--bad:#b3261e;--soft:#eef3f4}
-@media (prefers-color-scheme:dark){:root{--bg:#121617;--card:#1a2022;--ink:#e8ecec;--muted:#9aa7ad;--line:#2c3437;--accent:#7fb8c9;--accent2:#e39463;--ok:#6cc391;--warn:#e0b04d;--bad:#ef7b72;--soft:#1f2a2d}}
+:root{--bg:#faf8fd;--card:#fff;--ink:#1f1a2b;--muted:#5d5470;--line:#e6dff0;--accent:#5b3a8c;--accent2:#9a5220;--ok:#2e7d4f;--warn:#8f5a00;--bad:#b3261e;--soft:#f2edf9;--on-accent:#fff;--brand:#3d2466;--gold:#e8b07a}
+@media (prefers-color-scheme:dark){:root{--bg:#141019;--card:#1c1724;--ink:#ece7f4;--muted:#a99fbb;--line:#342b42;--accent:#c7a8f2;--accent2:#e8a66a;--ok:#6cc391;--warn:#e0b04d;--bad:#ef7b72;--soft:#251e31;--on-accent:#141019;--brand:#c7a8f2;--gold:#e8b07a}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--accent)}
-header.top{padding:28px 18px 8px;max-width:980px;margin:0 auto}
+header.top{padding:28px 18px 8px;max-width:980px;margin:0 auto}header.top h1::after{content:'';display:block;width:56px;height:3px;background:var(--gold);border-radius:2px;margin-top:10px}
 .crumb{font-size:.85rem;color:var(--muted)}
-h1{font-family:Georgia,"Lora",serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.4rem);margin:.2em 0 .15em;letter-spacing:-.01em}
+h1{color:var(--brand);font-family:Georgia,"Lora",serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.4rem);margin:.2em 0 .15em;letter-spacing:-.01em}
 .lead{color:var(--muted);max-width:720px;margin:0}
 nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav.toc div{max-width:980px;margin:0 auto;padding:8px 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -51,7 +51,7 @@ textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
 .msg.warn{border-color:color-mix(in srgb,var(--warn) 50%,transparent);color:var(--warn)}
 .msg.bad{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-button{font:inherit;font-size:.9rem;padding:8px 13px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button{font:inherit;font-size:.9rem;padding:8px 13px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
 button.ghost{background:transparent;color:var(--accent)}
 details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:600;font-size:.93rem}
@@ -67,7 +67,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;color:var(--ink);padding:7px 12px}
-.seg button.on{background:var(--accent);color:#fff}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
 svg.chart{width:100%;height:auto;margin-top:10px}
 footer{max-width:980px;margin:0 auto;padding:0 14px 50px;color:var(--muted);font-size:.85rem}
 .note{font-size:.85rem;color:var(--muted)}
@@ -122,7 +122,7 @@ h3.grp{font-size:.95rem;margin:16px 0 6px;color:var(--accent)}
     <div><label>Density</label><div class="unit"><input id="rl" type="number" step="any"><span>g/cm³</span></div></div>
     <div><label>Heat capacity</label><div class="unit"><input id="cp" type="number" step="any"><span>J/(g·K)</span></div></div>
     <div><label>Suspension conductivity (measured)</label><div class="unit"><input id="sig" type="number" step="any"><span>µS/cm</span></div></div>
-    <div><label>Ionic strength (for double layer)</label><div class="unit"><input id="ion" type="number" step="any"><span>mM</span></div></div>
+    <div><label>Ionic strength (for double layer)</label><div class="unit"><input id="ion" type="number" step="any"><span>mM</span></div><span class="note">I = ½ Σ cᵢzᵢ². Multivalent salts count more: 1 mM MgCl₂ gives I = 3 mM, 1 mM AlCl₃ gives 6 mM.</span></div>
   </div>
 
   <h3 class="grp">3 · Particles</h3>
