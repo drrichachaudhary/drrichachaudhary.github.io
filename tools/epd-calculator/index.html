@@ -64,7 +64,7 @@ summary{cursor:pointer;font-weight:600;font-size:.93rem}
 .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--soft);padding:8px 10px;border-radius:8px;overflow-x:auto;white-space:pre}
 .learn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.88rem}
 .learn a,.learn span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
-.learn span{color:var(--muted)}.learn:has(span):not(:has(a))::before{content:'Related lectures (videos in production):';align-self:center;font-size:.85rem;color:var(--muted)}
+.learn span{color:var(--muted)}.learn:has(span):not(:has(a))::before{content:'Lecture series in production; links will appear here.';align-self:center;font-size:.85rem;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.78rem;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
@@ -158,7 +158,7 @@ h3.grp{font-size:.95rem;margin:16px 0 6px;color:var(--accent)}
   </div>
   <div class="grid">
     <div class="shape g-flat"><label>Working electrode (area to be coated)</label><select class="shk" aria-label="Working electrode (area to be coated): shape"><option value="coin">Coin cell (diameter)</option><option value="pouch">Pouch / rectangle (W × L)</option><option value="area" selected>Enter area directly</option></select><div class="unit s-coin" style="margin-top:6px"><input class="sd" type="number" step="any" value="20" aria-label="diameter"><span>mm Ø</span></div><div class="s-pouch two" style="margin-top:6px"><div class="unit"><input class="sw" type="number" step="any" value="20" aria-label="width"><span>mm W</span></div><div class="unit"><input class="sl" type="number" step="any" value="20" aria-label="length"><span>mm L</span></div></div><div class="unit" style="margin-top:6px"><input id="Aw" type="number" step="any" value="4" inputmode="decimal" aria-label="area"><span>cm²</span></div></div>
-    <div class="g-fibre hide"><label>Fibre diameter</label><div class="unit"><input id="fd" type="number" step="any" value="5.2"><span>µm</span></div></div>
+    <div class="g-fibre hide"><label>Fibre diameter</label><div class="unit"><input id="fd" type="number" step="any" value="5"><span>µm</span></div></div>
     <div class="g-fibre hide"><label>Immersed length</label><div class="unit"><input id="fl" type="number" step="any" value="5"><span>cm</span></div></div>
     <div class="g-fibre hide"><label>Number of fibres</label><input id="fn" type="number" step="1" value="1000"></div>
     <div class="g-fibre hide"><label>Projected tow area (for field)</label><div class="unit"><input id="Ap" type="number" step="any" value="2.5"><span>cm²</span></div></div>
@@ -255,14 +255,34 @@ settling          v_sed = (ρ_p − ρ_l) g d² / (18 η)   vs   v_EP = μ E</di
     <li id="ref5">M. Diba, D. W. H. Fam, A. R. Boccaccini. Electrophoretic deposition of graphene-related materials: a review of the fundamentals. <i>Progress in Materials Science</i> 82 (2016).</li>
     <li id="ref6">H. Ohshima. A simple expression for Henry's function for the retardation effect in electrophoresis of spherical colloidal particles. <i>Journal of Colloid and Interface Science</i> 168 (1994) 269–271. <a href="https://doi.org/10.1006/jcis.1994.1419" target="_blank" rel="noopener">doi:10.1006/jcis.1994.1419</a></li>
     <li id="ref7">A. R. Boccaccini, I. Zhitomirsky. Application of electrophoretic and electrolytic deposition techniques in ceramics processing. <i>Current Opinion in Solid State and Materials Science</i> 6 (2002) 251–260. <a href="https://doi.org/10.1016/S1359-0286(02)00080-3" target="_blank" rel="noopener">doi:10.1016/S1359-0286(02)00080-3</a></li>
-    <li id="ref8">Toray Composite Materials America. TORAYCA T700S technical data sheet (electric resistivity 1.6 × 10⁻³ Ω·cm). <a href="https://www.toraycma.com/resources/data-sheets/" target="_blank" rel="noopener">PDF</a></li>
+    <li id="ref8">Toray Composite Materials America. TORAYCA T800S data sheet (electric resistivity 1.3 × 10⁻³ Ω·cm; filament diameter 5 µm). <a href="https://www.toraycma.com/wp-content/uploads/T800S-Data-Sheet.pdf" target="_blank" rel="noopener">PDF</a> (all data sheets: <a href="https://www.toraycma.com/resources/data-sheets/" target="_blank" rel="noopener">toraycma.com</a>)</li>
   </ol>
-  <p class="note">Metal resistivities are standard handbook values at room temperature; carbon fibre resistivity from the Toray T700S datasheet (1.6 × 10⁻³ Ω·cm). Graphite foil and carbon paper vary strongly between products: use your datasheet or a measured sheet resistance. Densities of graphene, rGO, GO and MXene flakes depend on oxidation, hydration and terminations and are approximate. Solvent properties are approximate handbook values at 25 °C. Conductivity and ionic strength of a real suspension depend on dispersants, additives and water content, so measure them. Particle densities are bulk crystal values.</p>
+  <p class="note">Metal resistivities are standard handbook values at room temperature; carbon fibre values from the Toray T800S data sheet (resistivity 1.3 × 10⁻³ Ω·cm, filament diameter 5 µm). Graphite foil and carbon paper vary strongly between products: use your datasheet or a measured sheet resistance. Densities of graphene, rGO, GO and MXene flakes depend on oxidation, hydration and terminations and are approximate. Solvent properties are approximate handbook values at 25 °C. Conductivity and ionic strength of a real suspension depend on dispersants, additives and water content, so measure them. Particle densities are bulk crystal values.</p>
 </section>
 
 <section class="tool" id="about">
   <h2>About</h2>
   <p class="note">Part of <a href="../index.html">Battery Bench Tools</a> by <a href="/">Dr Richa Chaudhary</a>. For charge-driven deposition (plating, electrolytic and anodic deposition) use the <a href="../deposition.html">Faraday deposition calculator</a>. All calculations run in your browser; the numbers you type are never sent anywhere. Visits are counted anonymously (Cloudflare Web Analytics, no cookies). For research and teaching: check against your own measurements and follow your lab's safety rules. Version 1.5 (beta) · 30 November 2026.</p>
+</section>
+<section class="tool" id="cite">
+  <h2>How to cite</h2>
+  <p>If these calculations help your work, please cite the tool and the original papers for the equations you used (listed under References).</p>
+  <p style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px">Chaudhary, R. (2026). <i>EPD Calculator, Battery Bench Tools</i> (Version 1.5 beta) [Web application]. https://richachaudhary.com/tools/epd-calculator/</p>
+  <details><summary>BibTeX</summary><pre style="white-space:pre-wrap;font-size:.85rem;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px">@misc{chaudhary2026epd,
+  author = {Chaudhary, Richa},
+  title  = {EPD Calculator, Battery Bench Tools},
+  year   = {2026},
+  note   = {Version 1.5 beta, web application. Accessed: add the date you used it},
+  url    = {https://richachaudhary.com/tools/epd-calculator/}
+}</pre>
+  <button type="button" class="ghost" onclick="try{navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied'}catch(e){}">Copy BibTeX</button></details>
+  <details style="margin-top:10px"><summary>Version history</summary><ul class="note">
+    <li><b>1.5 beta (30 Nov 2026)</b>: first-cycle efficiency in the N/P tool; aluminium electrolyte check; Bi and Mg/Ca updates; T800S carbon fibre in the EPD calculator; how to cite; new colour theme.</li>
+    <li><b>1.4 (30 Nov 2026)</b>: K⁺, Mg²⁺, Ca²⁺ and Al³⁺ batteries; custom materials for every ion.</li>
+    <li><b>1.3 (30 Nov 2026)</b>: EPD calculator; electrode size options; worked explanations for every result.</li>
+    <li><b>1.0 (29 Nov 2026)</b>: first release: six battery tools, materials library, Faraday deposition calculator.</li>
+  </ul></details>
+  <p class="note" id="disclaimer" style="margin-top:14px"><b>Disclaimer.</b> These tools are provided free of charge, as is, for research and teaching, without warranty of any kind, express or implied. Results are estimates from the stated models, assumptions and the values you enter; they are not a substitute for measurement, expert judgement, or a safety or design review. You are responsible for checking every result before you rely on it, and for following your laboratory's safety rules. To the fullest extent permitted by law, the author accepts no liability for any loss, damage, injury or cost arising from the use of these tools or of any information on these pages. Material values are typical literature values and may not match your material.</p>
 </section>
 </main>
 <footer>© 2026 Richa Chaudhary · Text and data CC BY 4.0</footer>
@@ -284,7 +304,7 @@ const SOLV=[['Ethanol',24.5,1.07,0.785,2.44,5,0.01,0],['Water',78.4,0.89,0.997,4
 const PART=[['LiFePO₄ (LFP)',3.6],['Graphite',2.26],['Carbon black',1.8],['NMC (layered oxide)',4.7],['LiMn₂O₄ (LMO)',4.2],['Li₄Ti₅O₁₂ (LTO)',3.5],['Silicon',2.33],['MnO₂',5.0],['Al₂O₃',3.95],['TiO₂',4.2],['Hydroxyapatite',3.16],['Graphene (approx.)',2.2,'2d'],['Reduced graphene oxide, rGO (approx.)',2.0,'2d'],['Graphene oxide, GO (approx.)',1.8,'2d'],['MXene Ti₃C₂Tₓ (approx.)',3.8,'2d'],['Custom',3.0]];
 
 // electrode materials: name, resistivity Ω·m, class
-const EMAT=[['Aluminium (Al)',2.65e-8,'al'],['Copper (Cu)',1.68e-8,'cu'],['Nickel (Ni)',6.99e-8,'ni'],['Stainless steel (304)',7.2e-7,'ss'],['Titanium (Ti)',4.2e-7,'ti'],['Platinum (Pt)',1.06e-7,'noble'],['Gold (Au)',2.44e-8,'noble'],['Carbon fibre (T700S datasheet)',1.6e-5,'c'],['Graphite foil (typical, check datasheet)',1e-5,'c'],['Carbon paper (typical in-plane, check datasheet)',5.8e-5,'c'],['Custom (enter sheet resistance)',1e-7,'x']];
+const EMAT=[['Aluminium (Al)',2.65e-8,'al'],['Copper (Cu)',1.68e-8,'cu'],['Nickel (Ni)',6.99e-8,'ni'],['Stainless steel (304)',7.2e-7,'ss'],['Titanium (Ti)',4.2e-7,'ti'],['Platinum (Pt)',1.06e-7,'noble'],['Gold (Au)',2.44e-8,'noble'],['Carbon fibre (Toray T800S)',1.3e-5,'c'],['Graphite foil (typical, check datasheet)',1e-5,'c'],['Carbon paper (typical in-plane, check datasheet)',5.8e-5,'c'],['Custom (enter sheet resistance)',1e-7,'x']];
 const EFORM=['Foil / sheet','Plate','Mesh','Foam','Paper / felt','Wire'];
 /* chart helper */
 const CH={};
