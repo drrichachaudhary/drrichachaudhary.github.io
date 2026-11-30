@@ -4,8 +4,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#fbfaf7",
- "theme_color": "#1f4e5f",
+ "background_color": "#faf8fd",
+ "theme_color": "#5b3a8c",
  "description": "Bench calculators for battery researchers",
  "icons": [
   {
