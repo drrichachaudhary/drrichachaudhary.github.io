@@ -106,14 +106,14 @@ p.lead, p.sub, p.note, section.tool p, section.tool li, details p{text-align:jus
 </head>
 <body>
 <header class="top">
-  <div class="crumb"><a href="/">richachaudhary.com</a> / <a href="index.html">tools</a> / deposition</div>
+  <div class="crumb"><a href="/">richachaudhary.com</a> / <a href="./">tools</a> / deposition</div>
   <h1>Deposition Calculator</h1>
   <p class="lead">Electrodeposition, electrolytic deposition, anodic deposition and electrophoretic deposition use different physics, so they need different equations. Start by choosing the one you are doing. Then calculate thickness, time, current or mass, on a flat electrode or on a carbon-fibre tow.</p>
   <p class="note" style="margin-top:8px">Made by <a href="/">Dr Richa Chaudhary</a>, a researcher in structural batteries and battery materials. <a href="/#research">About my research →</a></p>
 </header>
 <div style="max-width:980px;margin:0 auto;padding:0 18px"><p class="note" role="note" style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0 0"><b style="color:var(--accent)">Beta, v1.5.</b> Colleagues are checking the numbers. If any result disagrees with your own measurement or a published value, please email <a href="mailto:richac@chalmers.se?subject=Battery%20Bench%20Tools%20feedback">richac@chalmers.se</a> with the inputs you used.</p></div>
 <nav class="toc"><div>
-  <a href="index.html">← All tools</a><a href="#which">Which one?</a><a href="#faraday">Charge-driven (Faraday)</a><a href="#epd">Electrophoretic (EPD)</a><a href="#perarea">Metal per mAh/cm²</a><a href="epd-calculator/index.html">Full EPD calculator →</a><a href="#references">References</a><a href="#author">Author's papers</a>
+  <a href="./">← All tools</a><a href="#which">Which one?</a><a href="#faraday">Charge-driven (Faraday)</a><a href="#epd">Electrophoretic (EPD)</a><a href="#perarea">Metal per mAh/cm²</a><a href="epd-calculator/">Full EPD calculator →</a><a href="#references">References</a><a href="#author">Author's papers</a>
 </div></nav>
 <main>
 
@@ -128,7 +128,7 @@ p.lead, p.sub, p.note, section.tool p, section.tool li, details p{text-align:jus
       <tr><td>Equation</td><td colspan="3">Faraday: m = η·I·t·M / (n·F) <a href="#ref1">[1]</a></td><td>Hamaker: m = f·μ·E·A·C·t <a href="#ref2">[2]</a>, with depletion <a href="#ref3">[3]</a></td></tr>
       <tr><td>Deposit</td><td>Usually dense metal</td><td colspan="2">Often porous, hydrated films; density is uncertain</td><td>Porous particle packing (often about 40–60 % dense)</td></tr>
       <tr><td>Battery examples</td><td>Li, Na or Zn plating on anodes and current collectors; Cu or Sn coatings</td><td>Ni(OH)₂, Co(OH)₂, ZnO films</td><td>MnO₂ for supercapacitors and Zn-ion cathodes</td><td>Active materials (e.g. LFP) and carbon on carbon fibres for structural batteries; binder-free electrodes</td></tr>
-      <tr><td>Use</td><td colspan="3"><a href="#faraday">Charge-driven calculator ↓</a></td><td><a href="#epd">Quick EPD ↓</a> · <a href="epd-calculator/index.html">Full EPD Calculator →</a></td></tr>
+      <tr><td>Use</td><td colspan="3"><a href="#faraday">Charge-driven calculator ↓</a></td><td><a href="#epd">Quick EPD ↓</a> · <a href="epd-calculator/">Full EPD Calculator →</a></td></tr>
     </tbody>
   </table></div>
   <p class="note">The common mistake is to apply Faraday's law to EPD. In EPD the current through the cell mostly comes from ions and side reactions such as water splitting, not from the particles, so the charge passed does not predict deposit mass <a href="#ref4">[4]</a>.</p>
@@ -183,7 +183,7 @@ fibre: h      = √(r² + V₁ / (π L)) − r        V₁ = volume per fibre (a
 <!-- EPD -->
 <section class="tool" id="epd">
   <h2>2 · Electrophoretic deposition (EPD)</h2>
-  <p class="sub">Quick estimate from Hamaker's equation with depletion. For solvents, conductivity, constant current, working and counter electrode areas, deposit resistance and heating, use the <a href="epd-calculator/index.html"><b>full EPD Calculator →</b></a></p>
+  <p class="sub">Quick estimate from Hamaker's equation with depletion. For solvents, conductivity, constant current, working and counter electrode areas, deposit resistance and heating, use the <a href="epd-calculator/"><b>full EPD Calculator →</b></a></p>
   <div class="grid">
     <div><label>Particle material</label><select id="p_mat"></select></div>
     <div><label>Particle density</label><div class="unit"><input id="p_rho" type="number" step="any"><span>g/cm³</span></div></div>
@@ -273,7 +273,7 @@ calibration    f μ = −V · ln(1 − m / (C₀V)) / (E A t)</div>
 
 <section class="tool" id="about">
   <h2>About</h2>
-  <p class="note">Part of <a href="index.html">Battery Bench Tools</a> by <a href="/">Dr Richa Chaudhary</a>. All calculations run in your browser; the numbers you type are never sent anywhere. For research and teaching: check against your own measurements and follow your lab's safety rules. Version 1.5 (beta) · 30 November 2026.</p>
+  <p class="note">Part of <a href="./">Battery Bench Tools</a> by <a href="/">Dr Richa Chaudhary</a>. All calculations run in your browser; the numbers you type are never sent anywhere. For research and teaching: check against your own measurements and follow your lab's safety rules. Version 1.5 (beta) · 30 November 2026.</p>
 </section>
 <section class="tool" id="cite">
   <h2>How to cite</h2>
